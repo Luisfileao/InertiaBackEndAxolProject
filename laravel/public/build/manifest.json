@@ -1,0 +1,130 @@
+{
+  "resources/js/CadastroTecnico.vue": {
+    "file": "assets/CadastroTecnico-Vm84il4Q.js",
+    "name": "CadastroTecnico",
+    "src": "resources/js/CadastroTecnico.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js"
+    ]
+  },
+  "resources/js/Detalhes.vue": {
+    "file": "assets/Detalhes-DPwFN4B7.js",
+    "name": "Detalhes",
+    "src": "resources/js/Detalhes.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js"
+    ]
+  },
+  "resources/js/GestaoUsuarios.vue": {
+    "file": "assets/GestaoUsuarios-D5AZGoIU.js",
+    "name": "GestaoUsuarios",
+    "src": "resources/js/GestaoUsuarios.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js"
+    ]
+  },
+  "resources/js/Lista.vue": {
+    "file": "assets/Lista-CTEHRoqJ.js",
+    "name": "Lista",
+    "src": "resources/js/Lista.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js"
+    ]
+  },
+  "resources/js/ListaEnsaios.vue": {
+    "file": "assets/ListaEnsaios-Jxcv8ZL2.js",
+    "name": "ListaEnsaios",
+    "src": "resources/js/ListaEnsaios.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js"
+    ]
+  },
+  "resources/js/ListaSubestacoes.vue": {
+    "file": "assets/ListaSubestacoes-CzqFTAui.js",
+    "name": "ListaSubestacoes",
+    "src": "resources/js/ListaSubestacoes.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js"
+    ]
+  },
+  "resources/js/PainelGeral.vue": {
+    "file": "assets/PainelGeral-DgnWNaZD.js",
+    "name": "PainelGeral",
+    "src": "resources/js/PainelGeral.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js"
+    ],
+    "dynamicImports": [
+      "resources/js/src/core/components/GoogleMapBase.vue"
+    ],
+    "css": [
+      "assets/PainelGeral-DGfZi0Gc.css"
+    ]
+  },
+  "resources/js/RelatorioEnsaio.vue": {
+    "file": "assets/RelatorioEnsaio-BX4X1a5S.js",
+    "name": "RelatorioEnsaio",
+    "src": "resources/js/RelatorioEnsaio.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js"
+    ]
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-BUKaHdHq.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true,
+    "dynamicImports": [
+      "resources/js/CadastroTecnico.vue",
+      "resources/js/Detalhes.vue",
+      "resources/js/GestaoUsuarios.vue",
+      "resources/js/Lista.vue",
+      "resources/js/ListaEnsaios.vue",
+      "resources/js/ListaSubestacoes.vue",
+      "resources/js/PainelGeral.vue",
+      "resources/js/RelatorioEnsaio.vue"
+    ],
+    "css": [
+      "assets/app-DW2qVTvB.css"
+    ],
+    "assets": [
+      "assets/logo_siaro-CVZD8ArP.png",
+      "assets/MonaSans-Pz49MTQZ.woff2"
+    ]
+  },
+  "resources/js/src/assets/MonaSans.woff2": {
+    "file": "assets/MonaSans-Pz49MTQZ.woff2",
+    "src": "resources/js/src/assets/MonaSans.woff2"
+  },
+  "resources/js/src/assets/logo_siaro.png": {
+    "file": "assets/logo_siaro-CVZD8ArP.png",
+    "src": "resources/js/src/assets/logo_siaro.png"
+  },
+  "resources/js/src/assets/power-transformer_1.svg": {
+    "file": "assets/power-transformer_1-DiTRx75b.svg",
+    "src": "resources/js/src/assets/power-transformer_1.svg"
+  },
+  "resources/js/src/core/components/GoogleMapBase.vue": {
+    "file": "assets/GoogleMapBase-Bh-cCz2U.js",
+    "name": "GoogleMapBase",
+    "src": "resources/js/src/core/components/GoogleMapBase.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js"
+    ],
+    "css": [
+      "assets/GoogleMapBase-BHTlyZFZ.css"
+    ],
+    "assets": [
+      "assets/power-transformer_1-DiTRx75b.svg"
+    ]
+  }
+}

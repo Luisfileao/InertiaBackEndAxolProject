@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
 import { Link, router, usePage } from '@inertiajs/vue3'
-import logo from '../../../src/assets/logo_siaro.png'
+import logo from './src/assets/logo_siaro.png'
 const page = usePage()
 const painel = ref<HTMLDialogElement>()
 watch(() => page.url, () => painel.value?.close())

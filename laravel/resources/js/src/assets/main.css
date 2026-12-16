@@ -1,0 +1,41 @@
+@import './base.css';
+@import './operacoes.css';
+
+#app {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  font-weight: normal;
+}
+
+a,
+.green {
+  text-decoration: none;
+  color: hsla(160, 100%, 37%, 1);
+  transition: 0.4s;
+  padding: 3px;
+}
+
+@font-face {
+  font-family: "Mona Sans";
+  src: url("./MonaSans.woff2") format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+}
+body, button, input, select, textarea {
+  font-family: "Mona Sans", system-ui, sans-serif;
+}
+:focus-visible {
+  outline: 3px solid #1068c4;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px white;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

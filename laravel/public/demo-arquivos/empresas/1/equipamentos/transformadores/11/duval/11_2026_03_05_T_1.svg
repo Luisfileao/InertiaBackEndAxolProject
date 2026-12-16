@@ -1,0 +1,64 @@
+<?xml version="1.0" standalone="no" ?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="1000px" height="850px" xmlns="http://www.w3.org/2000/svg" version="1.1" >
+	<polygon points="500,57.1797 900,750 100,750 " fill="rgb(255,255,255)" stroke-width="1" stroke="rgb(0,0,0)" />
+	<polygon points="100,750 284,750 540,306.595 448,147.246 " fill="rgb(113,201,137)" stroke-width="1" stroke="rgb(0,0,0)" />
+	<polygon points="284,750 668,750 544,535.226 608,424.374 540,306.595 " fill="rgb(245,176,77)" stroke-width="1" stroke="rgb(0,0,0)" />
+	<polygon points="668,750 780,750 640,507.513 684,431.303 564,223.457 484,84.8925 448,147.246 608,424.374 544,535.226 " fill="rgb(246,99,100)" stroke-width="1" stroke="rgb(0,0,0)" />
+	<polygon points="564,223.457 580,195.744 508,71.0361 492,71.0361 484,84.8925 " fill="rgb(164,101,10)" stroke-width="1" stroke="rgb(0,0,0)" />
+	<polygon points="684,431.303 700,403.59 580,195.744 564,223.457 " fill="rgb(249,148,148)" stroke-width="1" stroke="rgb(0,0,0)" />
+	<polygon points="780,750 900,750 700,403.59 684,431.303 640,507.513 " fill="rgb(185,12,13)" stroke-width="1" stroke="rgb(0,0,0)" />
+	<polygon points="508,71.0361 500,57.1797 492,71.0361 " fill="rgb(63,164,91)" stroke-width="1" stroke="rgb(0,0,0)" />
+	<text x="50" y="755" fill="rgb(0,0,0)" font-size="30" font-family="Verdana" >0</text>
+	<text x="520" y="62.1797" fill="rgb(0,0,0)" font-size="30" font-family="Verdana" >0</text>
+	<text x="890" y="780" fill="rgb(0,0,0)" font-size="30" font-family="Verdana" >0</text>
+	<polyline points="100,750 116,750 " fill="none" stroke-width="1" stroke="rgb(0,0,0)" />
+	<polyline points="500,57.1797 492,71.0361 " fill="none" stroke-width="1" stroke="rgb(0,0,0)" />
+	<polyline points="900,750 892,736.144 " fill="none" stroke-width="1" stroke="rgb(0,0,0)" />
+	<polyline points="140,680.718 156,680.718 " fill="none" stroke-width="1" stroke="rgb(0,0,0)" />
+	<polyline points="540,126.462 532,140.318 " fill="none" stroke-width="1" stroke="rgb(0,0,0)" />
+	<polyline points="820,750 812,736.144 " fill="none" stroke-width="1" stroke="rgb(0,0,0)" />
+	<text x="130" y="616.436" fill="rgb(0,0,0)" font-size="30" font-family="Verdana" >20</text>
+	<text x="600" y="200.744" fill="rgb(0,0,0)" font-size="30" font-family="Verdana" >20</text>
+	<text x="730" y="780" fill="rgb(0,0,0)" font-size="30" font-family="Verdana" >20</text>
+	<polyline points="180,611.436 196,611.436 " fill="none" stroke-width="1" stroke="rgb(0,0,0)" />
+	<polyline points="580,195.744 572,209.6 " fill="none" stroke-width="1" stroke="rgb(0,0,0)" />
+	<polyline points="740,750 732,736.144 " fill="none" stroke-width="1" stroke="rgb(0,0,0)" />
+	<polyline points="220,542.154 236,542.154 " fill="none" stroke-width="1" stroke="rgb(0,0,0)" />
+	<polyline points="620,265.026 612,278.882 " fill="none" stroke-width="1" stroke="rgb(0,0,0)" />
+	<polyline points="660,750 652,736.144 " fill="none" stroke-width="1" stroke="rgb(0,0,0)" />
+	<text x="210" y="477.872" fill="rgb(0,0,0)" font-size="30" font-family="Verdana" >40</text>
+	<text x="680" y="339.308" fill="rgb(0,0,0)" font-size="30" font-family="Verdana" >40</text>
+	<text x="570" y="780" fill="rgb(0,0,0)" font-size="30" font-family="Verdana" >40</text>
+	<polyline points="260,472.872 276,472.872 " fill="none" stroke-width="1" stroke="rgb(0,0,0)" />
+	<polyline points="660,334.308 652,348.164 " fill="none" stroke-width="1" stroke="rgb(0,0,0)" />
+	<polyline points="580,750 572,736.144 " fill="none" stroke-width="1" stroke="rgb(0,0,0)" />
+	<text x="200" y="408.59" fill="rgb(0,0,0)" font-size="30" font-family="Verdana" >%CH4</text>
+	<text x="750" y="408.59" fill="rgb(0,0,0)" font-size="30" font-family="Verdana" >%C2H4</text>
+	<text x="500" y="800" fill="rgb(0,0,0)" font-size="30" font-family="Verdana" >%C2H2</text>
+	<polyline points="300,403.59 316,403.59 " fill="none" stroke-width="1" stroke="rgb(0,0,0)" />
+	<polyline points="700,403.59 692,417.446 " fill="none" stroke-width="1" stroke="rgb(0,0,0)" />
+	<polyline points="500,750 492,736.144 " fill="none" stroke-width="1" stroke="rgb(0,0,0)" />
+	<text x="290" y="339.308" fill="rgb(0,0,0)" font-size="30" font-family="Verdana" >60</text>
+	<text x="760" y="477.872" fill="rgb(0,0,0)" font-size="30" font-family="Verdana" >60</text>
+	<text x="410" y="780" fill="rgb(0,0,0)" font-size="30" font-family="Verdana" >60</text>
+	<polyline points="340,334.308 356,334.308 " fill="none" stroke-width="1" stroke="rgb(0,0,0)" />
+	<polyline points="740,472.872 732,486.728 " fill="none" stroke-width="1" stroke="rgb(0,0,0)" />
+	<polyline points="420,750 412,736.144 " fill="none" stroke-width="1" stroke="rgb(0,0,0)" />
+	<polyline points="380,265.026 396,265.026 " fill="none" stroke-width="1" stroke="rgb(0,0,0)" />
+	<polyline points="780,542.154 772,556.01 " fill="none" stroke-width="1" stroke="rgb(0,0,0)" />
+	<polyline points="340,750 332,736.144 " fill="none" stroke-width="1" stroke="rgb(0,0,0)" />
+	<text x="370" y="200.744" fill="rgb(0,0,0)" font-size="30" font-family="Verdana" >80</text>
+	<text x="840" y="616.436" fill="rgb(0,0,0)" font-size="30" font-family="Verdana" >80</text>
+	<text x="250" y="780" fill="rgb(0,0,0)" font-size="30" font-family="Verdana" >80</text>
+	<polyline points="420,195.744 436,195.744 " fill="none" stroke-width="1" stroke="rgb(0,0,0)" />
+	<polyline points="820,611.436 812,625.292 " fill="none" stroke-width="1" stroke="rgb(0,0,0)" />
+	<polyline points="260,750 252,736.144 " fill="none" stroke-width="1" stroke="rgb(0,0,0)" />
+	<polyline points="460,126.462 476,126.462 " fill="none" stroke-width="1" stroke="rgb(0,0,0)" />
+	<polyline points="860,680.718 852,694.574 " fill="none" stroke-width="1" stroke="rgb(0,0,0)" />
+	<polyline points="180,750 172,736.144 " fill="none" stroke-width="1" stroke="rgb(0,0,0)" />
+	<text x="450" y="62.1797" fill="rgb(0,0,0)" font-size="30" font-family="Verdana" >100</text>
+	<text x="920" y="755" fill="rgb(0,0,0)" font-size="30" font-family="Verdana" >100</text>
+	<text x="90" y="780" fill="rgb(0,0,0)" font-size="30" font-family="Verdana" >100</text>
+	<circle cx="625.49" cy="356.043" r="9" fill="rgb(255,255,255)" stroke-width="1" stroke="rgb(0,0,0)" />
+</svg>

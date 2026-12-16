@@ -1,0 +1,17 @@
+<?xml version="1.0" standalone="no" ?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="1000px" height="1000px" xmlns="http://www.w3.org/2000/svg" version="1.1" >
+	<text x="887.975" y="360.942" fill="rgb(0,0,0)" font-size="30" font-family="Verdana" >C2H2</text>
+	<text x="490" y="80" fill="rgb(0,0,0)" font-size="30" font-family="Verdana" >H2</text>
+	<text x="72.0246" y="360.942" fill="rgb(0,0,0)" font-size="30" font-family="Verdana" >C2H6</text>
+	<text x="235.497" y="864.058" fill="rgb(0,0,0)" font-size="30" font-family="Verdana" >CH4</text>
+	<text x="714.503" y="864.058" fill="rgb(0,0,0)" font-size="30" font-family="Verdana" >C2H4</text>
+	<polygon points="500,255 500,170 490,170 490,255 " fill="rgb(63,164,91)" stroke-width="1" stroke="rgb(0,0,0)" />
+	<polygon points="500,95 890,370 827,565 540,340 500,485 " fill="rgb(113,201,137)" stroke-width="1" stroke="rgb(0,0,0)" />
+	<polygon points="490,520 500,485 540,340 827,565 749,800 " fill="rgb(245,176,77)" stroke-width="1" stroke="rgb(0,0,0)" />
+	<polygon points="500,255 490,255 490,170 500,170 500,95 119,380 145,470 500,485 " fill="rgb(248,204,140)" stroke-width="1" stroke="rgb(0,0,0)" />
+	<polygon points="740,830 749,800 490,520 465,530 555,830 " fill="rgb(222,137,13)" stroke-width="1" stroke="rgb(0,0,0)" />
+	<polygon points="555,830 465,530 390,580 260,830 " fill="rgb(147,10,10)" stroke-width="1" stroke="rgb(0,0,0)" />
+	<polygon points="260,830 390,580 465,530 490,520 500,485 145,470 " fill="rgb(198,122,12)" stroke-width="1" stroke="rgb(0,0,0)" />
+	<circle cx="493.253" cy="506.221" r="9" fill="rgb(255,255,255)" stroke-width="1" stroke="rgb(0,0,0)" />
+</svg>

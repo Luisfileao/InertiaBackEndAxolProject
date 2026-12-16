@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, ref } from 'vue'
 import { Link, router } from '@inertiajs/vue3'
-const GoogleMapBase = defineAsyncComponent(() => import('../../../src/core/components/GoogleMapBase.vue'))
+const GoogleMapBase = defineAsyncComponent(() => import('./src/core/components/GoogleMapBase.vue'))
 const props = defineProps(['resumo','pontos','limitado','busca','lista'])
 const termo = ref(props.busca)
 const configurado = !!import.meta.env.VITE_GOOGLE_MAPS_API_KEY

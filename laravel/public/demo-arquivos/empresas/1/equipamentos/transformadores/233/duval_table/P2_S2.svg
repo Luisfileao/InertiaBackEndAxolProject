@@ -1,0 +1,5 @@
+<svg width="1000px" height="1000px" xmlns="http://www.w3.org/2000/svg" version="1.1">
+	<defs> <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="20" markerHeight="20" orient="auto-start-reverse" fill="rgb(255, 255, 255)" stroke-width="1" stroke="rgb(0, 0, 0)"> <path d="M 0 0 L 10 5 L 0 10 z"/> </marker> </defs>
+	<polyline points="481.994563,488.773431 485.629966,491.032193" stroke-width="1" stroke="rgb(0,0,0)"/>
+	<polyline points="478.359160,486.514670 481.994563,488.773431" stroke-width="1" stroke="rgb(0,0,0)" marker-end="url(#arrow)"/>
+</svg>

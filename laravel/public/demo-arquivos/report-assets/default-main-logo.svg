@@ -1,0 +1,23 @@
+<svg width="163" height="58" viewBox="0 0 163 58" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="163" height="58" rx="8" fill="#EFF3F8"/>
+  <rect x="1" y="1" width="161" height="56" rx="7" stroke="#D5DCE6"/>
+  <text
+    x="81.5"
+    y="28"
+    text-anchor="middle"
+    font-family="Arial, Helvetica, sans-serif"
+    font-size="15"
+    font-weight="700"
+    fill="#2F3B52"
+  >COMPETE</text>
+  <text
+    x="81.5"
+    y="42"
+    text-anchor="middle"
+    font-family="Arial, Helvetica, sans-serif"
+    font-size="8"
+    font-weight="600"
+    letter-spacing="0.8"
+    fill="#66758C"
+  >DEMONSTRAÇÃO</text>
+</svg>

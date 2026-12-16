@@ -5,17 +5,17 @@ import { dialogo } from '@/core/directives/dialogo'
 import AppToast from '@/core/components/AppToast.vue'
 import { RouterLink } from './navegacao'
 import MenuSiaro from './MenuSiaro.vue'
-import '../../../src/assets/main.css'
+import './src/assets/main.css'
 import './app.css'
 
-const originais = import.meta.glob('../../../src/features/*/views/*.vue')
+const originais = import.meta.glob('./src/features/*/views/*.vue')
 const gestao = import.meta.glob(['./*.vue', '!./MenuSiaro.vue'])
 const layoutGestao = (h, page) => h('div', { class: 'gestao' }, [h(MenuSiaro), page])
 const layoutOriginal = (h, page) => h('div', { class: 'interface-siaro' }, [page, h(AppToast)])
 
 createInertiaApp({
   resolve: async name => {
-    const original = originais['../../../src/' + name + '.vue']
+    const original = originais['./src/' + name + '.vue']
     const load = original || gestao['./' + name + '.vue']
     if (!load) throw new Error('Página não registrada: ' + name)
     const component = (await load()).default
