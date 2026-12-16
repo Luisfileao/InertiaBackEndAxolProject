@@ -1,11 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
-import { router } from '@inertiajs/vue3'
-import AppHeader from '@/core/components/AppHeader.vue'
-import SideMenu from '@/core/components/SideMenu.vue'
-import TablePagination from '@/core/components/TablePagination.vue'
-import { mensagemErroApi } from '@/core/utils/erroApi'
-import { appPdfBatchService } from '@/features/extracoes/services/appPdfBatchService'
+
 import type {
   AppPdfBatch,
   AppPdfBatchItem,

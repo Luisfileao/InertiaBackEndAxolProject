@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { useRemoteAutocomplete } from '@/core/composables/useRemoteAutocomplete'
-import { comutadorService } from '@/features/comutador/services/comutadorService'
 
 interface Props {
   modelValue: number | null

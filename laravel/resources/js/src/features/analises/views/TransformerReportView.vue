@@ -1,15 +1,7 @@
 <script setup lang="ts">
-import { isJsonObject } from '@/core/utils/jsonValidation'
-import { readStorageText, writeStorageJson } from '@/core/utils/localStorage'
-import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
-import { router, usePage } from '@inertiajs/vue3'
-import SideMenu from '@/core/components/SideMenu.vue'
-import AppHeader from '@/core/components/AppHeader.vue'
-import { formatarDataBr, parseDataBr } from '@/core/utils/data'
-import { readSharedReportRecords, writeSharedReportRecords, type SharedReportRecord } from '../utils/sharedReportStorage'
+import type { SharedReportRecord } from '../utils/sharedReportStorage'
 import { useToast } from '@/core/composables/useToast'
 import { useProcessamento } from '@/features/processamento/composables/useProcessamento'
-import { cromatografiaService } from '@/features/analises/services/cromatografiaService'
 import NovaCromatografiaModal from '@/features/analises/components/cromatografia/NovaCromatografiaModal.vue'
 import NovoFisicoQuimicoModal from '@/features/analises/components/fisico-quimico/NovoFisicoQuimicoModal.vue'
 import NovoEnsaioEspecialModal from '@/features/analises/components/ensaios-especiais/NovoEnsaioEspecialModal.vue'
@@ -18,26 +10,18 @@ import NovoFisicoQuimicoOltcModal from '@/features/analises/components/oltc/Novo
 import ImportLoteModal from '@/core/components/ImportLoteModal.vue'
 import DeleteConfirmModal from '@/core/components/DeleteConfirmModal.vue'
 import TipoEnsaioAutocomplete from '@/core/components/TipoEnsaioAutocomplete.vue'
-import { coletaService } from '@/features/coletas/services/coletaService'
-import { fisicoQuimicoService } from '@/features/analises/services/fisicoQuimicoService'
-import { ensaiosEspeciaisService } from '@/features/analises/services/ensaiosEspeciaisService'
-import { cromatografiaComutadorService } from '@/features/analises/services/cromatografiaComutadorService'
-import { fisicoQuimicoComutadorService } from '@/features/analises/services/fisicoQuimicoComutadorService'
-import { relatorioService } from '@/features/analises/services/relatorioService'
+
+
+
+
+
+
 import type { SubestacaoAgrupamento } from '@/features/transformadores/services/transformerService'
 import type { AnalysisEditItem } from '@/features/analises/types/analysisEditItem'
-import { transformerService } from '@/features/transformadores/services/transformerService'
-import {
-  trRotaInspecaoService,
-  type TrRotaInspecao,
-  type TrRotaFormularioCampo,
-  type TrRotaInspecaoPayload,
-} from '@/features/tr-rota/services/trRotaInspecaoService'
-import { mensagemErroApi, normalizeApiError } from '@/core/utils/erroApi'
-import { modoFalhaService } from '@/features/modos-falha/services/modoFalhaService'
+import type { TrRotaInspecao, TrRotaFormularioCampo, TrRotaInspecaoPayload } from '@/features/tr-rota/services/trRotaInspecaoService'
+
 import type { SistemaModoFalha } from '@/features/modos-falha/types/modoFalha'
-import { analiseEspecialistaService } from '@/features/analises/services/analiseEspecialistaService'
-import { analiseEspecialistaComutadorService } from '@/features/analises/services/analiseEspecialistaComutadorService'
+
 import type { ModoFalhaOpcao } from '@/features/analises/services/analiseEspecialistaService'
 import type {
   RelatorioData,

@@ -1,19 +1,5 @@
 <script setup lang="ts">
-import { readStorageText, writeStorageJson } from '@/core/utils/localStorage'
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { router, useForm } from '@inertiajs/vue3'
-import SideMenu from '@/core/components/SideMenu.vue'
-import AppHeader from '@/core/components/AppHeader.vue'
-import ImportLoteModal from '@/core/components/ImportLoteModal.vue'
-import DeleteConfirmModal from '@/core/components/DeleteConfirmModal.vue'
-import TransformadorAutocomplete from '@/core/components/TransformadorAutocomplete.vue'
-import { formatarDataBr } from '@/core/utils/data'
-import {
-  trRotaInspecaoService,
-  type TrRotaFormularioCampo,
-  type TrRotaInspecao,
-} from '../services/trRotaInspecaoService'
-
+import type { TrRotaFormularioCampo, TrRotaInspecao } from '../services/trRotaInspecaoService'
 const props = withDefaults(
   defineProps<{
     inspecoes?: TrRotaInspecao[]

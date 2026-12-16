@@ -1,10 +1,5 @@
 <script setup lang="ts">
-import { normalizeApiError } from '@/core/utils/erroApi'
-import { computed, ref, watch } from 'vue'
-import ComutadorAutocomplete from '@/core/components/ComutadorAutocomplete.vue'
-import TipoEnsaioAutocomplete from '@/core/components/TipoEnsaioAutocomplete.vue'
-import { coletaOltcService, type ColetaOltcItem } from '../services/coletaOltcService'
-
+import type { ColetaOltcItem } from '../services/coletaOltcService'
 const props = withDefaults(defineProps<{
   open: boolean
   item?: ColetaOltcItem | null

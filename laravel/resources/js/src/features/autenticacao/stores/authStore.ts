@@ -1,5 +1,4 @@
-import { defineStore } from 'pinia'
-import { authService } from '../services/authService'
+
 import type { LoginCredentials, UserData } from '../types'
 import { ref } from 'vue'
 import { readStorageText, writeStorageText, removeStorageItem } from '@/core/utils/localStorage'

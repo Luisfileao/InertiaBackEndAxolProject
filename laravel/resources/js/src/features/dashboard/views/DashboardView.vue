@@ -1,11 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, shallowRef, toRaw, watch } from 'vue'
-import { router, usePage } from '@inertiajs/vue3'
-import SideMenu from '@/core/components/SideMenu.vue'
-import GoogleMapBase from '@/core/components/GoogleMapBase.vue'
-import KpiCard from '@/core/components/KpiCard.vue'
-import { usePrototypeScopeStore, type MapItem } from '@/core/utils/prototypeScope'
-import { dashboardService } from '../services/dashboardService'
+import type { MapItem } from '@/core/utils/prototypeScope'
 import { findLocatedTransformer, getTransformerCity } from '@/core/utils/transformerLocation'
 import { parseStoredMapView, parseStoredStringList, readJsonResponse, parsePlaceResults, isPolygonGeometry, parseBoundingBox } from '@/core/utils/jsonValidation'
 import { readStorageText, writeStorageJson, removeStorageItem } from '@/core/utils/localStorage'

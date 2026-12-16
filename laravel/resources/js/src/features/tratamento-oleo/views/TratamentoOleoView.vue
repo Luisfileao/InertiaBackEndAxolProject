@@ -1,10 +1,5 @@
 <script setup lang="ts">
-import { readStorageText, writeStorageJson } from '@/core/utils/localStorage'
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { router } from '@inertiajs/vue3'
-import SideMenu from '@/core/components/SideMenu.vue'
-import AppHeader from '@/core/components/AppHeader.vue'
-import { tratamentoService, type TratamentoItem, type TratamentoOleoFQ } from '../services/tratamentoService'
+import type { TratamentoItem, TratamentoOleoFQ } from '../services/tratamentoService'
 import { formatarDataBr } from '@/core/utils/data'
 import { useProcessamento } from '@/features/processamento/composables/useProcessamento'
 

@@ -1,11 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, reactive, ref } from 'vue'
-import { router } from '@inertiajs/vue3'
-import AppHeader from '@/core/components/AppHeader.vue'
-import SideMenu from '@/core/components/SideMenu.vue'
-import AcessoNegadoState from '@/core/components/AcessoNegadoState.vue'
-import { isErroAcessoNegado, mensagemAcessoNegado, mensagemErroApi, normalizeApiError } from '@/core/utils/erroApi'
-import { appPdfSchemaService } from '@/features/extracoes/services/appPdfSchemaService'
+
 import { APP_PDF_DATA_TYPES, type AppPdfDataType, type AppPdfDocumentType, type AppPdfSchemaField } from '@/features/extracoes/types/appPdf'
 
 type ItemSchemaRow = { id: string; key: string; type: string }

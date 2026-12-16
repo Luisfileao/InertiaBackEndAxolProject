@@ -1,7 +1,4 @@
 <script setup lang="ts">
-import { useAutocompleteNavigation } from '@/core/composables/useAutocompleteNavigation'
-import { ref, computed, watch, onMounted } from 'vue'
-import { tipoEnsaioService } from '@/core/services/tipoEnsaioService'
 
 interface Props {
   modelValue: number | null

@@ -1,7 +1,4 @@
 <script setup lang="ts">
-import { normalizeApiError } from '@/core/utils/erroApi'
-import { ref, watch } from 'vue'
-import { importacaoService } from '@/core/services/importacaoService'
 
 interface Props {
   open: boolean

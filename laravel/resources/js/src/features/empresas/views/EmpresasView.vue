@@ -1,10 +1,5 @@
 <script setup lang="ts">
-import { readStorageText, writeStorageJson } from '@/core/utils/localStorage'
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { router } from '@inertiajs/vue3'
-import SideMenu from '@/core/components/SideMenu.vue'
-import AppHeader from '@/core/components/AppHeader.vue'
-import { empresaService } from '../services/empresaService'
+
 import DeleteConfirmModal from '@/core/components/DeleteConfirmModal.vue'
 import AcessoNegadoState from '@/core/components/AcessoNegadoState.vue'
 import { isErroAcessoNegado, mensagemAcessoNegado, normalizeApiError } from '@/core/utils/erroApi'

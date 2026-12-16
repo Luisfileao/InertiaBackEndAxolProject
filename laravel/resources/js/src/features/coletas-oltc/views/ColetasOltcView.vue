@@ -1,15 +1,5 @@
 <script setup lang="ts">
-import { readStorageText, writeStorageJson } from '@/core/utils/localStorage'
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { router } from '@inertiajs/vue3'
-import SideMenu from '@/core/components/SideMenu.vue'
-import AppHeader from '@/core/components/AppHeader.vue'
-import DeleteConfirmModal from '@/core/components/DeleteConfirmModal.vue'
-import ImportLoteModal from '@/core/components/ImportLoteModal.vue'
-import ColetaOltcFormModal from '../components/ColetaOltcFormModal.vue'
-import { mensagemErroApi, normalizeApiError } from '@/core/utils/erroApi'
-import { formatarDataBr } from '@/core/utils/data'
-import { coletaOltcService, type ColetaOltcItem } from '../services/coletaOltcService'
+import type { ColetaOltcItem } from '../services/coletaOltcService'
 import { useProcessamento } from '@/features/processamento/composables/useProcessamento'
 
 function resolveDashboardUrl() {

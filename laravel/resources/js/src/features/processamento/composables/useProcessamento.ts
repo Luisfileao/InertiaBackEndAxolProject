@@ -1,6 +1,4 @@
-import { normalizeApiError } from '@/core/utils/erroApi'
-import { ref } from 'vue'
-import { processamentoService } from '../services/processamentoService'
+
 import { useToast } from '@/core/composables/useToast'
 
 export function useProcessamento() {

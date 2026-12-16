@@ -1,8 +1,4 @@
 <script setup lang="ts">
-import { normalizeApiError } from '@/core/utils/erroApi'
-import { computed, ref, watch } from 'vue'
-import TransformadorAutocomplete from '@/core/components/TransformadorAutocomplete.vue'
-import { contingenciaService } from '../services/contingenciaService'
 
 interface TransformadorResumo {
   id: number

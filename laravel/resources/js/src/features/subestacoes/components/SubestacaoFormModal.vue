@@ -1,7 +1,4 @@
 <script setup lang="ts">
-import { normalizeApiError } from '@/core/utils/erroApi'
-import { computed, ref, watch } from 'vue'
-import { subestacaoService } from '../services/subestacaoService'
 
 interface Subestacao {
   id: number

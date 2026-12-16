@@ -1,7 +1,5 @@
 <script setup lang="ts">
-import { normalizeApiError } from '@/core/utils/erroApi'
-import { ref, watch, computed } from 'vue'
-import { authService } from '../services/authService'
+
 import { statusRequisitosSenha, senhaAtendeRequisitos } from '../utils/passwordRequirements'
 
 interface Props {

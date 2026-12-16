@@ -3,8 +3,6 @@ import type { AnalysisEditItem } from '@/features/analises/types/analysisEditIte
 import { normalizeApiError } from '@/core/utils/erroApi'
 import { ref, computed, watch } from 'vue'
 import TransformadorAutocomplete from '@/core/components/TransformadorAutocomplete.vue'
-import { cromatografiaComutadorService } from '@/features/analises/services/cromatografiaComutadorService'
-import { comutadorService } from '@/features/comutador/services/comutadorService'
 
 interface Props {
   open: boolean

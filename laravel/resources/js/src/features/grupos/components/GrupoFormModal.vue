@@ -1,8 +1,6 @@
 <script setup lang="ts">
-import { normalizeApiError } from '@/core/utils/erroApi'
-import { computed, ref, watch } from 'vue'
-import { grupoService } from '../services/grupoService'
-import { permissaoService } from '../services/permissaoService'
+
+
 import type { Grupo, PermissaoModulo } from '../types/grupo'
 
 interface Props {

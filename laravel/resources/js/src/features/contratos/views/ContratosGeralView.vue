@@ -1,13 +1,6 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from 'vue'
-import { router } from '@inertiajs/vue3'
-import SideMenu from '@/core/components/SideMenu.vue'
-import AppHeader from '@/core/components/AppHeader.vue'
-import DeleteConfirmModal from '@/core/components/DeleteConfirmModal.vue'
-import AcessoNegadoState from '@/core/components/AcessoNegadoState.vue'
-import ContratoFormModal from '../components/ContratoFormModal.vue'
-import { contratoService } from '../services/contratoService'
-import { empresaService } from '@/features/empresas/services/empresaService'
+
+
 import { formatarDataBr, parseDataBr } from '@/core/utils/data'
 import { isErroAcessoNegado, mensagemAcessoNegado, normalizeApiError } from '@/core/utils/erroApi'
 

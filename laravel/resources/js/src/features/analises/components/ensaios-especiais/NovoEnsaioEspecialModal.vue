@@ -4,7 +4,6 @@ import { normalizeApiError } from '@/core/utils/erroApi'
 import { ref, computed, watch } from 'vue'
 import TransformadorAutocomplete from '@/core/components/TransformadorAutocomplete.vue'
 import TipoEnsaioAutocomplete from '@/core/components/TipoEnsaioAutocomplete.vue'
-import { ensaiosEspeciaisService } from '@/features/analises/services/ensaiosEspeciaisService'
 
 interface Props {
   open: boolean

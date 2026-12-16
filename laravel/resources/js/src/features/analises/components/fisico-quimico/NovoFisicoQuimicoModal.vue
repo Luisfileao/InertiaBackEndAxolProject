@@ -3,7 +3,6 @@ import type { AnalysisEditItem } from '@/features/analises/types/analysisEditIte
 import { normalizeApiError } from '@/core/utils/erroApi'
 import { ref, computed, watch } from 'vue'
 import TransformadorAutocomplete from '@/core/components/TransformadorAutocomplete.vue'
-import { fisicoQuimicoService } from '@/features/analises/services/fisicoQuimicoService'
 
 interface Props {
   open: boolean

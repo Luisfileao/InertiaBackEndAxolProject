@@ -1,13 +1,5 @@
 <script setup lang="ts">
-import { normalizeApiError } from '@/core/utils/erroApi'
-import { readStorageText, writeStorageJson } from '@/core/utils/localStorage'
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { router } from '@inertiajs/vue3'
-import SideMenu from '@/core/components/SideMenu.vue'
-import AppHeader from '@/core/components/AppHeader.vue'
-import TransformadorAutocomplete from '@/core/components/TransformadorAutocomplete.vue'
-import ImportLoteModal from '@/core/components/ImportLoteModal.vue'
-import { comutadorService, type ComutadorItem, type ComutadorPayload } from '../services/comutadorService'
+import type { ComutadorItem, ComutadorPayload } from '../services/comutadorService'
 import DeleteConfirmModal from '@/core/components/DeleteConfirmModal.vue'
 import { useProcessamento } from '@/features/processamento/composables/useProcessamento'
 

@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { useRemoteAutocomplete } from '@/core/composables/useRemoteAutocomplete'
-import { transformerService } from '@/features/transformadores/services/transformerService'
 
 interface Props {
   modelValue: number | null

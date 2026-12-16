@@ -1,9 +1,4 @@
 <script setup lang="ts">
-import { usaLaravel } from '@/core/utils/sessaoLaravel'
-import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { useRouter } from '@/core/navegacao'
-import { useProcessamento } from '@/features/processamento/composables/useProcessamento'
-import { transformerService } from '@/features/transformadores/services/transformerService'
 import { useAuthStore } from '@/features/autenticacao/stores/authStore'
 import TrocarMinhaSenhaModal from '@/features/autenticacao/components/TrocarMinhaSenhaModal.vue'
 
