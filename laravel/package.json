@@ -1,0 +1,25 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite",
+    "test:browser": "playwright test tests/browser.spec.js"
+  },
+  "dependencies": {
+    "@googlemaps/js-api-loader": "^1.16.10",
+    "@googlemaps/markerclusterer": "^2.6.2",
+    "@inertiajs/vue3": "^3",
+    "apexcharts": "^5.3.6",
+    "pinia": "^3.0.4",
+    "qs": "^6.15.1",
+    "vue": "^3.5.26",
+    "vue3-apexcharts": "^1.10.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@vitejs/plugin-vue": "^6",
+    "laravel-vite-plugin": "^3.1",
+    "vite": "^8"
+  }
+}

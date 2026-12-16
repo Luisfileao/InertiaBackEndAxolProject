@@ -1,0 +1,31 @@
+<?php
+
+// Nome de navegação, URI e componente compartilhado com a demonstração.
+return [
+    'login' => ['/login', 'features/autenticacao/views/LoginView'],
+    'forgot-password' => ['/esqueci-senha', 'features/autenticacao/views/ForgotPasswordView'],
+    'reset-password' => ['/reset-password', 'features/autenticacao/views/ResetPasswordView'],
+    'dashboard' => ['/', 'features/dashboard/views/DashboardView'],
+    'transformer-create' => ['/transformadores/adicionar', 'features/transformadores/views/TransformerCreateView'],
+    'transformer-list' => ['/transformadores', 'features/transformadores/views/TransformerListView'],
+    'transformer-report' => ['/relatorio/{id}', 'features/analises/views/TransformerReportView'],
+    'analises-view' => ['/analises', 'features/analises/views/TransformerReportView'],
+    'data-extractions' => ['/analises/extracoes', 'features/extracoes/views/DataExtractionView'],
+    'data-extractor-admin' => ['/configuracoes/extrator-dados', 'features/extracoes/views/DataExtractorAdminView'],
+    'tratamento-oleo-view' => ['/tratamento-oleo', 'features/tratamento-oleo/views/TratamentoOleoView'],
+    'coletas-view' => ['/coletas', 'features/coletas/views/ColetasView'],
+    'coletas-oltc-view' => ['/coletas-oltc', 'features/coletas-oltc/views/ColetasOltcView'],
+    'modos-falha-view' => ['/modos-falha', 'features/modos-falha/views/ModosFalhaView'],
+    'tr-rota-inspecoes' => ['/tr-rota/inspecoes', 'features/tr-rota/views/TrRotaInspecoesView'],
+    'comutador-view' => ['/comutador', 'features/comutador/views/ComutadorView'],
+    'subestacoes-view' => ['/subestacoes', 'features/subestacoes/views/SubestacoesView'],
+    'contingencias-view' => ['/tr-reserva', 'features/contingencias/views/ContingenciasView'],
+    'confiabilidade-view' => ['/confiabilidade', 'features/confiabilidade/views/ConfiabilidadeListView'],
+    'tr-rota-confiabilidade-view' => ['/tr-rota', 'features/tr-rota-confiabilidade/views/TrRotaConfiabilidadeListView'],
+    'empresas-view' => ['/empresas', 'features/empresas/views/EmpresasView'],
+    'usuarios-view' => ['/usuarios', 'features/usuarios/views/UsuariosView'],
+    'grupos-view' => ['/grupos', 'features/grupos/views/GruposView'],
+    'logs-sistema-view' => ['/logs-sistema/{id?}', 'features/logs-sistema/views/LogsSistemaView'],
+    'contratos-geral-view' => ['/contratos', 'features/contratos/views/ContratosGeralView'],
+    'contratos-view' => ['/empresas/{empresaId}/contratos', 'features/contratos/views/ContratosView'],
+];

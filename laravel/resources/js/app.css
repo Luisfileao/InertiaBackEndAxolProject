@@ -1,0 +1,62 @@
+@scope (.gestao) {
+* { box-sizing: border-box }
+:scope { margin: 0; background: #f1f5fa; font: 16px/1.5 "Mona Sans", system-ui, sans-serif; color: #17304d }
+main { max-width: 1060px; margin: 5vh auto; padding: clamp(16px, 4vw, 44px); background: white; border-radius: 18px }
+header, nav, form, fieldset { display: flex; align-items: end; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem }
+header, nav { align-items: center; justify-content: space-between }
+header strong { color: #174c88; letter-spacing: .2em; border-bottom: 4px solid #ffd326 }
+fieldset { border: 0; padding: 0; width: 100%; min-width: 0 }
+label { display: grid; gap: .25rem; max-width: 100% }
+input, select, button { font: inherit; border-radius: 8px; padding: .6rem; border: 1px solid #9db2ce; min-width: 0 }
+button { background: #184e89; color: white; cursor: pointer; padding-inline: 1rem }
+button:disabled { opacity: .6 }
+a { color: #185994 }
+[role=alert] { color: #a11e30; width: 100% }
+.scroll { overflow: auto }
+table { border-collapse: collapse; width: 100%; text-align: left; margin-bottom: 2rem }
+th, td { border-bottom: 1px solid #d6e0ee; padding: .8rem; white-space: nowrap }
+.niveis { display: flex; flex-wrap: wrap; gap: 1rem }
+:scope { background:#edf1f5; color:var(--color-text) }
+main { margin:1.25rem auto 4rem; box-shadow:0 10px 38px #223c5910; min-width:0 }
+h1 { font-size:clamp(1.4rem, 4vw, 2rem); line-height:1.2; overflow-wrap:anywhere }
+button { background:var(--color-accent) }
+.secundario { color:var(--color-accent); background:white }
+.cadastro { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr)); background:#f4f7fb; border-radius:12px; padding:1rem }
+.cadastro fieldset,.cadastro [role=alert] { grid-column:1/-1 }
+.cadastro input[type=checkbox] { height:24px; justify-self:start }
+
+@media screen {
+  :scope { min-height: 100dvh; padding: 16px clamp(10px, 2.6vw, 42px) 36px; background:var(--app-bg-gradient) }
+  main { border:1px solid #dae5ef; margin:18px auto; padding:clamp(18px,3vw,36px) }
+  h1, h2 { color:#123c67; font-weight:680; letter-spacing:-.025em; margin-bottom:14px }
+  h2 { font-size:1.2rem }
+  label { color:#324f6d; font-size:.9rem; font-weight:580; min-width:0 }
+  input:not([type=checkbox]), select { min-height:44px; color:#17304d; background:white; max-width:100%; border-color:#b8c9da; font-weight:450; font-size:1rem }
+  button { min-height:42px; font-weight:600; border-color:transparent; transition:background-color .16s ease }
+  button:hover:not(:disabled):not(.secundario):not(.menu) { background:#113a69 }
+  button.secundario { border-color:#b8c9da }
+  button.secundario:hover { background:#edf5ff }
+  .cadastro { border:1px solid #dce6ef; padding:clamp(12px,2vw,22px); align-items:end }
+  .scroll { border-radius:12px; border:1px solid #d9e4ee; margin-bottom:18px; max-width:100% }
+  .scroll table { margin:0; font-size:.92rem; font-variant-numeric:tabular-nums }
+  th { background:#edf3fa; color:#254567; font-weight:660 }
+  tbody tr:hover { background:#f6faff }
+  td a { text-decoration:underline; text-underline-offset:3px }
+  [role=alert]:not(:empty) { border-radius:8px; background:#fff1f1; padding:10px 14px }
+  @media(max-width:600px) {
+    main { padding:16px; border-radius:14px }
+    form > label, fieldset > label { width:100% }
+    .cadastro { grid-template-columns:minmax(0,1fr) }
+    .cadastro button { white-space:normal }
+    th,td { padding:.65rem }
+  }
+}
+.niveis div { background: #f1f5fa; border-radius: .6rem; padding: .8rem }
+dd { font-weight: 600; margin: 0 }
+article { border-top: 1px solid #d6e0ee; break-inside: avoid }
+@media print {
+  :scope, main { margin: 0; padding: 0; background: white }
+  .registro, button, header a, nav a { display: none }
+}
+
+}
