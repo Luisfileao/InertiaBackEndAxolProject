@@ -446,7 +446,7 @@ onBeforeUnmount(() => {
       eyebrow="Configurações"
       title="Usuários"
       subtitle="Gerencie os usuários com acesso à plataforma."
-      :action="{ label: 'Voltar ao Painel', onClick: () => router.visit('/dashboard') }"
+      :action="{ label: 'Voltar ao Painel', onClick: () => router.visit('/') }"
     />
 
     <section v-if="erroAcesso" class="table-shell">

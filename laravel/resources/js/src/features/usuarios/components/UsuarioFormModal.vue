@@ -1,7 +1,6 @@
 <script setup lang="ts">
+import { computed, ref, watch } from 'vue'
 import { router } from '@inertiajs/vue3'
-
-
 
 import type { Usuario } from '../types/usuario'
 import type { Grupo } from '@/features/grupos/types/grupo'
@@ -14,9 +13,15 @@ interface Empresa {
 interface Props {
   open: boolean
   item?: Usuario | null
+  empresas?: Empresa[]
+  grupos?: Grupo[]
 }
 
-const props = defineProps<Props>()
+const props = withDefaults(defineProps<Props>(), {
+  item: null,
+  empresas: () => [],
+  grupos: () => [],
+})
 
 const emit = defineEmits<{
   (e: 'update:open', value: boolean): void
@@ -28,14 +33,14 @@ type Estado = 'editando' | 'enviando' | 'resultado'
 const estado            = ref<Estado>('editando')
 const resultadoSucesso  = ref(true)
 const resultadoMensagem = ref('')
-const erros             = ref<Record<string, string[]>>({})
+const erros             = ref<Record<string, string>>({})
 const errosClient       = ref<Record<string, string>>({})
 
-const empresas         = ref<Empresa[]>([])
-const loadingEmpresas  = ref(false)
+const empresas        = ref<Empresa[]>(props.empresas)
+const loadingEmpresas = ref(false)
 
-const grupos         = ref<Grupo[]>([])
-const loadingGrupos   = ref(false)
+const grupos        = ref<Grupo[]>(props.grupos)
+const loadingGrupos = ref(false)
 
 const form = ref({ email: '', empresaId: 0, grupoIds: [] as number[] })
 
@@ -54,34 +59,34 @@ const nomeEmpresaAtual = computed(() => {
   return loadingEmpresas.value ? 'Carregando…' : ''
 })
 
-async function carregarEmpresas() {
+function carregarEmpresas() {
   if (empresas.value.length) return
-  loadingEmpresas.value = true
-  try {
-    const resp = await new Promise((resolve, reject) => router.reload({ preserveState: true, preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
-    if (resp?.success && Array.isArray(resp.data)) {
-      empresas.value = resp.data
-    }
-  } catch {
-    // silencioso — select ficará vazio
-  } finally {
-    loadingEmpresas.value = false
-  }
+  router.reload({
+    only: ['empresas'],
+    preserveState: true,
+    preserveScroll: true,
+    onStart: () => { loadingEmpresas.value = true },
+    onSuccess: (page) => {
+      const data = page.props.empresas
+      if (Array.isArray(data)) empresas.value = data as Empresa[]
+    },
+    onFinish: () => { loadingEmpresas.value = false },
+  })
 }
 
-async function carregarGrupos() {
+function carregarGrupos() {
   if (grupos.value.length) return
-  loadingGrupos.value = true
-  try {
-    const resp = await new Promise((resolve, reject) => router.reload({ preserveState: true, preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
-    if (resp?.success && Array.isArray(resp.data)) {
-      grupos.value = resp.data
-    }
-  } catch {
-    // silencioso — lista de grupos ficará vazia
-  } finally {
-    loadingGrupos.value = false
-  }
+  router.reload({
+    only: ['grupos'],
+    preserveState: true,
+    preserveScroll: true,
+    onStart: () => { loadingGrupos.value = true },
+    onSuccess: (page) => {
+      const data = page.props.grupos
+      if (Array.isArray(data)) grupos.value = data as Grupo[]
+    },
+    onFinish: () => { loadingGrupos.value = false },
+  })
 }
 
 function toggleGrupo(id: number) {
@@ -98,10 +103,18 @@ function resetForm() {
   resultadoSucesso.value  = true
   erros.value             = {}
   errosClient.value       = {}
-  form.value.email         = props.item?.email ?? ''
-  form.value.empresaId     = props.item?.empresa_id ?? 0
-  form.value.grupoIds      = props.item?.grupos?.map((g) => g.id) ?? []
+  form.value.email        = props.item?.email ?? ''
+  form.value.empresaId    = props.item?.empresa_id ?? 0
+  form.value.grupoIds     = props.item?.grupos?.map((g) => g.id) ?? []
 }
+
+watch(() => props.empresas, (val) => {
+  if (val.length) empresas.value = val
+})
+
+watch(() => props.grupos, (val) => {
+  if (val.length) grupos.value = val
+})
 
 watch(() => props.open, (aberto) => {
   if (aberto) {
@@ -142,35 +155,46 @@ function voltarParaEdicao() {
   erros.value  = {}
 }
 
-async function salvar() {
+function salvar() {
   if (!podeEnviar.value) return
   if (!validarClient()) return
+
   estado.value = 'enviando'
   erros.value  = {}
-  try {
-    let resp
-    if (modoEdicao.value && props.item) {
-      resp = await new Promise((resolve, reject) => router.patch('/usuario/' + (props.item.id), { empresa_id: form.value.empresaId }, { preserveScroll: true, onSuccess: () => resolve({ success: true }), onError: reject }))
-      resp = await new Promise((resolve, reject) => router.patch('/usuario/' + (props.item.id), form.value.grupoIds, { preserveScroll: true, onSuccess: () => resolve({ success: true }), onError: reject }))
-    } else {
-      resp = await new Promise((resolve, reject) => router.post('/usuario', { email: form.value.email.trim() }, { preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
-    }
-    resultadoSucesso.value  = !!resp?.success
-    resultadoMensagem.value = resp?.message
-      || (modoEdicao.value ? 'Usuário atualizado com sucesso.' : 'Usuário cadastrado com sucesso.')
-    estado.value = 'resultado'
-  } catch (caughtApiError: unknown) {
-    const err = normalizeApiError(caughtApiError)
-    const respData = err?.response?.data
-    resultadoSucesso.value = false
-    if (respData?.errors && typeof respData.errors === 'object') {
-      erros.value = respData.errors
-      const msgs = Object.values(respData.errors).flat() as string[]
-      resultadoMensagem.value = msgs.join(' | ') || respData?.message || 'Erro ao salvar.'
-    } else {
-      resultadoMensagem.value = respData?.message || 'Erro ao salvar usuário.'
-    }
-    estado.value = 'resultado'
+
+  const callbacks = {
+    preserveScroll: true,
+    onSuccess: () => {
+      resultadoSucesso.value  = true
+      resultadoMensagem.value = modoEdicao.value
+        ? 'Usuário atualizado com sucesso.'
+        : 'Usuário cadastrado com sucesso.'
+      estado.value = 'resultado'
+    },
+    onError: (errors: Record<string, string>) => {
+      erros.value             = errors
+      resultadoSucesso.value  = false
+      const msgs              = Object.values(errors).filter(Boolean)
+      resultadoMensagem.value = msgs.join(' | ') || 'Erro ao salvar usuário.'
+      estado.value            = 'resultado'
+    },
+  }
+
+  if (modoEdicao.value && props.item) {
+    router.patch(
+      `/usuarios/${props.item.id}`,
+      {
+        empresa_id: form.value.empresaId,
+        grupo_ids: form.value.grupoIds,
+      },
+      callbacks,
+    )
+  } else {
+    router.post(
+      '/usuarios',
+      { email: form.value.email.trim() },
+      callbacks,
+    )
   }
 }
 </script>
@@ -211,7 +235,7 @@ async function salvar() {
                 class="input-disabled"
               />
               <small v-if="errosClient.empresaId" class="field-error">{{ errosClient.empresaId }}</small>
-              <small v-else-if="erros.empresa_id" class="field-error">{{ erros.empresa_id[0] }}</small>
+              <small v-else-if="erros.empresa_id" class="field-error">{{ erros.empresa_id }}</small>
             </label>
 
             <label class="full">
@@ -230,7 +254,7 @@ async function salvar() {
                 <p v-if="!grupos.length" class="grupos-vazio">Nenhum grupo cadastrado.</p>
               </div>
               <small v-if="errosClient.grupoIds" class="field-error">{{ errosClient.grupoIds }}</small>
-              <small v-else-if="erros.grupo_ids" class="field-error">{{ erros.grupo_ids[0] }}</small>
+              <small v-else-if="erros.grupo_ids" class="field-error">{{ erros.grupo_ids }}</small>
             </label>
           </template>
 
@@ -246,7 +270,7 @@ async function salvar() {
                 autocomplete="off"
               />
               <small v-if="errosClient.email" class="field-error">{{ errosClient.email }}</small>
-              <small v-else-if="erros.email" class="field-error">{{ erros.email[0] }}</small>
+              <small v-else-if="erros.email" class="field-error">{{ erros.email }}</small>
             </label>
             <p class="full modal-hint">A senha de acesso será gerada automaticamente e enviada para o e-mail informado.</p>
           </template>

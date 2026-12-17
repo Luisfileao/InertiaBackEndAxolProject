@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { computed, ref, watch } from 'vue'
 import { router } from '@inertiajs/vue3'
 
 import type { Usuario } from '../types/usuario'
@@ -29,11 +30,11 @@ const statusRequisitos = computed(() => statusRequisitosSenha(form.value.senha))
 const senhaValida = computed(() => senhaAtendeRequisitos(form.value.senha))
 
 function resetForm() {
-  estado.value            = 'editando'
-  resultadoMensagem.value = ''
-  resultadoSucesso.value  = true
-  errosClient.value       = {}
-  form.value.senha         = ''
+  estado.value              = 'editando'
+  resultadoMensagem.value   = ''
+  resultadoSucesso.value    = true
+  errosClient.value         = {}
+  form.value.senha          = ''
   form.value.confirmarSenha = ''
 }
 
@@ -70,26 +71,30 @@ function voltarParaEdicao() {
   estado.value = 'editando'
 }
 
-async function salvar() {
+function salvar() {
   if (!props.item) return
   if (!validarClient()) return
+
   estado.value = 'enviando'
-  try {
-    const resp = await new Promise((resolve, reject) => router.patch('/usuario/' + (props.item.id), form.value.senha, { preserveScroll: true, onSuccess: () => resolve({ success: true }), onError: reject }))
-    resultadoSucesso.value  = !!resp?.success
-    resultadoMensagem.value = resp?.message || 'Senha alterada com sucesso.'
-    estado.value = 'resultado'
-  } catch (caughtApiError: unknown) {
-    const err = normalizeApiError(caughtApiError)
-    const respData = err?.response?.data
-    resultadoSucesso.value = false
-    if (respData?.errors?.senha) {
-      resultadoMensagem.value = respData.errors.senha[0]
-    } else {
-      resultadoMensagem.value = respData?.message || 'Erro ao alterar a senha.'
-    }
-    estado.value = 'resultado'
-  }
+
+  router.patch(
+    `/usuarios/${props.item.id}`,
+    { senha: form.value.senha },
+    {
+      preserveScroll: true,
+      onSuccess: () => {
+        resultadoSucesso.value  = true
+        resultadoMensagem.value = 'Senha alterada com sucesso.'
+        estado.value            = 'resultado'
+      },
+      onError: (errors) => {
+        resultadoSucesso.value  = false
+        resultadoMensagem.value =
+          errors.senha || Object.values(errors)[0] || 'Erro ao alterar a senha.'
+        estado.value = 'resultado'
+      },
+    },
+  )
 }
 </script>
 

@@ -30,6 +30,7 @@ Route::middleware(['auth', EmpresaAtiva::class])->group(function () {
         Route::patch('/usuarios/{id}', function () {})->whereNumber('id');
         Route::post('/usuario', function () {});
         Route::patch('/usuario/{id}', function () {})->whereNumber('id');
+        Route::delete('/usuarios/{id}', function () {})->whereNumber('id');
     });
 
     Route::get('/relatorios/ensaios/{ensaio}', function () {})
