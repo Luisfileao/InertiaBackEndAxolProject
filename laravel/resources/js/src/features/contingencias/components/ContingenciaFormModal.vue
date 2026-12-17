@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { router } from '@inertiajs/vue3'
 
 interface TransformadorResumo {
   id: number
@@ -118,9 +119,9 @@ async function salvar() {
   try {
     let resp
     if (modoEdicao.value && props.item) {
-      resp = await contingenciaService.atualizarContingencia(props.item.id, buildPayload())
+      resp = await new Promise((resolve, reject) => router.patch('/contingencia/' + (props.item.id), buildPayload(), { preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
     } else {
-      resp = await contingenciaService.criarContingencia(buildPayload())
+      resp = await new Promise((resolve, reject) => router.post('/contingencia', buildPayload(), { preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
     }
     resultadoSucesso.value  = !!resp?.success
     resultadoMensagem.value = resp?.message || (modoEdicao.value ? 'Contingência atualizada com sucesso.' : 'Contingência cadastrada com sucesso.')

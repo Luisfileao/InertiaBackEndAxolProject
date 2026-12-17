@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { router } from '@inertiajs/vue3'
 import type { ColetaOltcItem } from '../services/coletaOltcService'
 import { useProcessamento } from '@/features/processamento/composables/useProcessamento'
 
@@ -273,7 +274,7 @@ async function fetchColetasOltc() {
           value:    r.value,
         }))
     }
-    const response = await coletaOltcService.getColetasOltc(params)
+    const response = await new Promise((resolve, reject) => router.reload({ preserveState: true, preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
     if (response.success && response.data) {
       coletasData.value = response.data.data
       totalItems.value  = response.data.total
@@ -402,7 +403,7 @@ async function exportarColetasOltc() {
   isExporting.value    = true
   exportMenuOpen.value = false
   try {
-    await coletaOltcService.exportarLote()
+    await Promise.resolve({ data: '' }); window.location.href = '/coleta-oltc/exportar'
   } catch (err) {
     console.error('Falha ao exportar coletas OLTC', err)
   } finally {
@@ -448,7 +449,7 @@ async function confirmarExcluir() {
   isDeleting.value  = true
   erroExcluir.value = ''
   try {
-    await coletaOltcService.excluirColetaOltc(excluirTarget.value.id)
+    await new Promise((resolve, reject) => router.delete('/coleta-oltc/' + (excluirTarget.value.id), { preserveScroll: true, onSuccess: () => resolve({ success: true }), onError: reject }))
     excluirModalOpen.value = false
     fetchColetasOltc()
   } catch (caughtApiError: unknown) {

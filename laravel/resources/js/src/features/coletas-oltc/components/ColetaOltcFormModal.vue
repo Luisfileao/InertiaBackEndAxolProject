@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { router } from '@inertiajs/vue3'
 import type { ColetaOltcItem } from '../services/coletaOltcService'
 const props = withDefaults(defineProps<{
   open: boolean
@@ -126,13 +127,13 @@ async function salvar() {
   erro.value     = ''
   try {
     if (isEdit.value && props.item) {
-      await coletaOltcService.atualizarColetaOltc(props.item.id, buildPayload())
+      await new Promise((resolve, reject) => router.patch('/coleta-oltc/' + (props.item.id), buildPayload(), { preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
     } else {
-      await coletaOltcService.criarColetaOltc(buildPayload() as {
+      await new Promise((resolve, reject) => router.post('/coleta-oltc', buildPayload() as {
         comutador_id: number
         tipo_ensaio_id: number
         data_coleta: string
-      })
+      }, { preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
     }
     emit('salvo')
     close()

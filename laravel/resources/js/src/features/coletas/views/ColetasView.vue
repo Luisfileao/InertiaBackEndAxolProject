@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { router } from '@inertiajs/vue3'
 import type { ColetaItem } from '../services/coletaService'
 import { useProcessamento } from '@/features/processamento/composables/useProcessamento'
 
@@ -281,7 +282,7 @@ async function fetchColetas() {
           value:    r.value,
         }))
     }
-    const response = await coletaService.getColetas(params)
+    const response = await new Promise((resolve, reject) => router.reload({ preserveState: true, preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
     if (response.success && response.data) {
       coletasData.value = response.data.data
       totalItems.value  = response.data.total
@@ -411,7 +412,7 @@ async function exportarColetas() {
   isExporting.value    = true
   exportMenuOpen.value = false
   try {
-    await coletaService.exportarLote()
+    await Promise.resolve({ data: '' }); window.location.href = '/coleta/exportar'
   } catch (caughtApiError: unknown) {
     const err = normalizeApiError(caughtApiError)
     console.error('Falha ao exportar coletas', err)
@@ -450,11 +451,11 @@ async function salvarNovaColeta() {
   isSavingNovaColeta.value = true
   novaColetaError.value    = ''
   try {
-    await coletaService.criarColeta({
+    await new Promise((resolve, reject) => router.post('/coleta', {
       transformador_id: novaColetaTransformadorId.value,
       tipo_ensaio_id:   novaColetaTipoEnsaioId.value,
       data_coleta:      novaColetaDataColeta.value,
-    })
+    }, { preserveScroll: true, onSuccess: () => resolve({ success: true }), onError: reject }))
     novaColetaModalOpen.value = false
     fetchColetas()
   } catch (caughtApiError: unknown) {
@@ -520,10 +521,10 @@ async function salvarEdit() {
   isSavingEdit.value = true
   editError.value    = ''
   try {
-    await coletaService.atualizarColeta(editForm.value.id, {
+    await new Promise((resolve, reject) => router.patch('/coleta/' + (editForm.value.id), {
       tipo_ensaio_id: editTipoEnsaioId.value,
       data_coleta:    editForm.value.data_coleta,
-    })
+    }, { preserveScroll: true, onSuccess: () => resolve({ success: true }), onError: reject }))
     editModalOpen.value = false
     fetchColetas()
   } catch (caughtApiError: unknown) {
@@ -555,7 +556,7 @@ async function confirmarExcluir() {
   isDeleting.value = true
   erroExcluir.value = ''
   try {
-    await coletaService.excluirColeta(excluirTarget.value.id)
+    await new Promise((resolve, reject) => router.delete('/coleta/' + (excluirTarget.value.id), { preserveScroll: true, onSuccess: () => resolve({ success: true }), onError: reject }))
     excluirModalOpen.value = false
     fetchColetas()
   } catch (caughtApiError: unknown) {

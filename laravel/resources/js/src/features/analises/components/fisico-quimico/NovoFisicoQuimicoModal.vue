@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { router } from '@inertiajs/vue3'
 import type { AnalysisEditItem } from '@/features/analises/types/analysisEditItem'
 import { normalizeApiError } from '@/core/utils/erroApi'
 import { ref, computed, watch } from 'vue'
@@ -158,9 +159,9 @@ async function salvar() {
   try {
     let resp: { success: boolean; message?: string }
     if (modoEdicao.value) {
-      resp = await fisicoQuimicoService.atualizarFisicoQuimico(props.item!.id, buildPayload())
+      resp = await new Promise((resolve, reject) => router.patch('/fisico-quimico/' + (props.item!.id), buildPayload(), { preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
     } else {
-      resp = await fisicoQuimicoService.criarFisicoQuimico(buildPayload())
+      resp = await new Promise((resolve, reject) => router.post('/fisico-quimico', buildPayload(), { preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
     }
     resultadoSucesso.value = !!resp?.success
     resultadoMensagem.value = resp?.message || (modoEdicao.value ? 'Físico Químico atualizado com sucesso.' : 'Físico Químico cadastrado com sucesso.')

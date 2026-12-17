@@ -691,7 +691,7 @@ async function exportarTransformadores() {
   isExporting.value = true
   exportMenuOpen.value = false
   try {
-    await transformerService.exportarTransformadores()
+    await Promise.resolve({ data: '' }); window.location.href = '/transformer/exportar'
   } finally {
     isExporting.value = false
   }
@@ -702,7 +702,7 @@ async function exportarNiveis() {
   isExportingNiveis.value = true
   exportMenuOpen.value = false
   try {
-    await transformerService.exportarNiveis()
+    await Promise.resolve({ data: '' }); window.location.href = '/transformer/exportar'
   } finally {
     isExportingNiveis.value = false
   }
@@ -713,7 +713,7 @@ async function exportarNiveisVariaveis() {
   isExportingNiveisVariaveis.value = true
   exportMenuOpen.value = false
   try {
-    await transformerService.exportarNiveisVariaveis()
+    await Promise.resolve({ data: '' }); window.location.href = '/transformer/exportar'
   } finally {
     isExportingNiveisVariaveis.value = false
   }

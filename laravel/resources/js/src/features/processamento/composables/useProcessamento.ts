@@ -1,3 +1,4 @@
+import { router } from '@inertiajs/vue3'
 
 import { useToast } from '@/core/composables/useToast'
 
@@ -11,7 +12,7 @@ export function useProcessamento() {
     if (isStartingOleo.value) return
     isStartingOleo.value = true
     try {
-      const res = await processamentoService.start('tr-oleo')
+      const res = await new Promise((resolve, reject) => router.reload({ preserveState: true, preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
       if (res.message) mostrar(res.message, 'sucesso')
     } catch (caughtApiError: unknown) {
     const error = normalizeApiError(caughtApiError)
@@ -26,7 +27,7 @@ export function useProcessamento() {
     if (isStartingOltc.value) return
     isStartingOltc.value = true
     try {
-      const res = await processamentoService.start('tr-oltc')
+      const res = await new Promise((resolve, reject) => router.reload({ preserveState: true, preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
       if (res.message) mostrar(res.message, 'sucesso')
     } catch (caughtApiError: unknown) {
     const error = normalizeApiError(caughtApiError)
@@ -41,7 +42,7 @@ export function useProcessamento() {
     if (isStartingRota.value) return
     isStartingRota.value = true
     try {
-      const res = await processamentoService.start('tr-rota')
+      const res = await new Promise((resolve, reject) => router.reload({ preserveState: true, preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
       if (res.message) mostrar(res.message, 'sucesso')
     } catch (caughtApiError: unknown) {
     const error = normalizeApiError(caughtApiError)

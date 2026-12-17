@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { router } from '@inertiajs/vue3'
 
 import { APP_PDF_DATA_TYPES, type AppPdfDataType, type AppPdfDocumentType, type AppPdfSchemaField } from '@/features/extracoes/types/appPdf'
 
@@ -121,7 +122,7 @@ async function loadDocumentTypes() {
   erroAcesso.value = ''
   listErrors.value = []
   try {
-    documentTypes.value = await appPdfSchemaService.list()
+    documentTypes.value = await new Promise((resolve, reject) => router.reload({ preserveState: true, preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
   } catch (error) {
     if (isErroAcessoNegado(error)) {
       erroAcesso.value = mensagemAcessoNegado(error)
@@ -177,14 +178,14 @@ async function createModule() {
   }
   isCreatingModule.value = true
   try {
-    const created = await appPdfSchemaService.createDocumentType({
+    const created = await new Promise((resolve, reject) => router.post('/app-pdf-schema', {
       key: newModuleDraft.key.trim(),
       analysis_package: newModuleDraft.analysis_package.trim(),
       name: newModuleDraft.name.trim(),
       description: newModuleDraft.description.trim() || undefined,
       is_active: newModuleDraft.is_active,
       fields: newModuleFields.value.map(draftToField),
-    })
+    }, { preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
     documentTypes.value.push(created)
     newModuleFormOpen.value = false
     openModule(created.id)
@@ -226,13 +227,13 @@ async function saveModule() {
   }
   isSavingModule.value = true
   try {
-    const updated = await appPdfSchemaService.updateDocumentType(doc.id, {
+    const updated = await new Promise((resolve, reject) => router.patch('/app-pdf-schema/' + (doc.id), {
       analysis_package: moduleDraft.analysis_package.trim(),
       name: moduleDraft.name.trim(),
       description: moduleDraft.description.trim() || undefined,
       is_active: moduleDraft.is_active,
       fields: moduleFields.value.map(draftToField),
-    })
+    }, { preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
     const index = documentTypes.value.findIndex((item) => item.id === doc.id)
     if (index !== -1) documentTypes.value[index] = updated
     moduleFields.value = updated.fields.map(fieldToDraft)
@@ -249,7 +250,7 @@ async function removeModule() {
   isRemovingModule.value = true
   moduleErrors.value = []
   try {
-    await appPdfSchemaService.removeDocumentType(doc.id)
+    await new Promise((resolve, reject) => router.reload({ preserveState: true, preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
     documentTypes.value = documentTypes.value.filter((item) => item.id !== doc.id)
     closeModule()
   } catch (error) {

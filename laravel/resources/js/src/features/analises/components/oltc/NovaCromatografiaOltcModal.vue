@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { router } from '@inertiajs/vue3'
 import type { AnalysisEditItem } from '@/features/analises/types/analysisEditItem'
 import { normalizeApiError } from '@/core/utils/erroApi'
 import { ref, computed, watch } from 'vue'
@@ -130,7 +131,7 @@ watch(transformadorId, async (novoId) => {
   if (!novoId) return
   estado.value = 'resolvendo'
   try {
-    const resp = await comutadorService.getComutadores({ transformador_id: novoId, per_page: 1 })
+    const resp = await new Promise((resolve, reject) => router.reload({ preserveState: true, preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
     const lista = resp?.data?.data ?? []
     if (lista.length > 0) {
       comutadorId.value = lista[0].id
@@ -185,9 +186,9 @@ async function salvar() {
   try {
     let resp: { success: boolean; message?: string }
     if (modoEdicao.value) {
-      resp = await cromatografiaComutadorService.atualizarCromatografiaComutador(props.item!.id, buildPayload())
+      resp = await new Promise((resolve, reject) => router.patch('/cromatografia-comutador/' + (props.item!.id), buildPayload(), { preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
     } else {
-      resp = await cromatografiaComutadorService.criarCromatografiaComutador(buildPayload())
+      resp = await new Promise((resolve, reject) => router.post('/cromatografia-comutador', buildPayload(), { preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
     }
     resultadoSucesso.value = !!resp?.success
     resultadoMensagem.value = resp?.message || (modoEdicao.value ? 'Cromatografia OLTC atualizada com sucesso.' : 'Cromatografia OLTC cadastrada com sucesso.')

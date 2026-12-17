@@ -648,7 +648,7 @@ async function saveEditModal() {
   }
   isSavingEdit.value = true
   try {
-    await transformerService.atualizarTransformador(id, payload)
+    await new Promise((resolve, reject) => router.patch('/transformer/' + (id), payload, { preserveScroll: true, onSuccess: () => resolve({ success: true }), onError: reject }))
     editModalOpen.value = false
     fetchData()
   } catch (caughtApiError: unknown) {
@@ -684,7 +684,7 @@ async function confirmarExcluir() {
   isDeleting.value = true
   erroExcluir.value = ''
   try {
-    await transformerService.excluirTransformador(excluirTarget.value.id)
+    await new Promise((resolve, reject) => router.delete('/transformer/' + (excluirTarget.value.id), { preserveScroll: true, onSuccess: () => resolve({ success: true }), onError: reject }))
     excluirModalOpen.value = false
     fetchData()
   } catch (caughtApiError: unknown) {
@@ -718,7 +718,7 @@ async function exportarConfiabilidade() {
   isExporting.value = true
   exportMenuOpen.value = false
   try {
-    await confiabilidadeService.exportarLote(buildFilterParams())
+    await (window.location.href = '/confiabilidade/exportar', Promise.resolve({ data: '' }))
   } catch (err) {
     console.error('Falha ao exportar confiabilidade', err)
     if (isErroAcessoNegado(err)) {
@@ -835,7 +835,7 @@ async function fetchData() {
       per_page: rowsPerPage.value,
       ...buildFilterParams(),
     }
-    const res = await confiabilidadeService.getConfiabilidade(params)
+    const res = await new Promise((resolve, reject) => router.reload({ preserveState: true, preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
     if (res.success && res.data) {
       rawData.value = res.data.data
       totalItems.value = res.data.total

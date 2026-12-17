@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { router } from '@inertiajs/vue3'
 
 import ContingenciaFormModal from '../components/ContingenciaFormModal.vue'
 import DeleteConfirmModal from '@/core/components/DeleteConfirmModal.vue'
@@ -294,7 +295,7 @@ async function fetchContingencias() {
         params[`filters[${idx}][value]`]    = rule.value
       })
     }
-    const response = await contingenciaService.getContingencias(params)
+    const response = await new Promise((resolve, reject) => router.reload({ preserveState: true, preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
     if (response.success && response.data) {
       contingenciasData.value = response.data.data
       totalItems.value        = response.data.total
@@ -420,7 +421,7 @@ async function exportarContingencias() {
   isExporting.value    = true
   exportMenuOpen.value = false
   try {
-    await contingenciaService.exportarLote()
+    await Promise.resolve({ data: '' }); window.location.href = '/contingencia/exportar'
   } catch (err) {
     console.error('Falha ao exportar contingências', err)
   } finally {
@@ -472,7 +473,7 @@ async function confirmarExcluir() {
   isDeleting.value  = true
   erroExcluir.value = ''
   try {
-    await contingenciaService.excluirContingencia(excluirTarget.value.id)
+    await new Promise((resolve, reject) => router.delete('/contingencia/' + (excluirTarget.value.id), { preserveScroll: true, onSuccess: () => resolve({ success: true }), onError: reject }))
     excluirModalOpen.value = false
     fetchContingencias()
   } catch (caughtApiError: unknown) {

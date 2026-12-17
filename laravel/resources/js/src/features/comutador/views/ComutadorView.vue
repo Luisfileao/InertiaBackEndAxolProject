@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { router } from '@inertiajs/vue3'
 import type { ComutadorItem, ComutadorPayload } from '../services/comutadorService'
 import DeleteConfirmModal from '@/core/components/DeleteConfirmModal.vue'
 import { useProcessamento } from '@/features/processamento/composables/useProcessamento'
@@ -310,7 +311,7 @@ async function fetchComutadores() {
           value:    r.value,
         }))
     }
-    const response = await comutadorService.getComutadores(params)
+    const response = await new Promise((resolve, reject) => router.reload({ preserveState: true, preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
     if (response.success && response.data) {
       comutadoresData.value = response.data.data
       totalItems.value      = response.data.total
@@ -440,7 +441,7 @@ async function exportarComutadores() {
   if (isExporting.value) return
   isExporting.value = true
   try {
-    const response = await comutadorService.exportarLote()
+    const response = await Promise.resolve({ data: '' }); window.location.href = '/comutador/exportar'
     const url = URL.createObjectURL(response.data)
     const link = document.createElement('a')
     link.href = url
@@ -493,7 +494,7 @@ async function salvarNovo() {
   isSavingNovo.value = true
   novoError.value    = ''
   try {
-    await comutadorService.criarComutador({ transformador_id: novoTransformadorId.value, ...novoForm.value })
+    await new Promise((resolve, reject) => router.post('/comutador', { transformador_id: novoTransformadorId.value, ...novoForm.value }, { preserveScroll: true, onSuccess: () => resolve({ success: true }), onError: reject }))
     novoModalOpen.value = false
     fetchComutadores()
   } catch (caughtApiError: unknown) {
@@ -542,7 +543,7 @@ async function salvarEdit() {
   isSavingEdit.value = true
   editError.value    = ''
   try {
-    await comutadorService.atualizarComutador(id, payload)
+    await new Promise((resolve, reject) => router.patch('/comutador/' + (id), payload, { preserveScroll: true, onSuccess: () => resolve({ success: true }), onError: reject }))
     editModalOpen.value = false
     fetchComutadores()
   } catch (caughtApiError: unknown) {
@@ -576,7 +577,7 @@ async function confirmarExcluir() {
   if (!excluirTarget.value) return
   isDeleting.value = true
   try {
-    await comutadorService.excluirComutador(excluirTarget.value.id)
+    await new Promise((resolve, reject) => router.delete('/comutador/' + (excluirTarget.value.id), { preserveScroll: true, onSuccess: () => resolve({ success: true }), onError: reject }))
     excluirModalOpen.value = false
     fetchComutadores()
   } catch (caughtApiError: unknown) {

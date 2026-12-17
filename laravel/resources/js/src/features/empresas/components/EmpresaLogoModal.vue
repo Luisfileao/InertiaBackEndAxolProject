@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { router } from '@inertiajs/vue3'
 
 interface Empresa {
   id: number
@@ -87,7 +88,7 @@ async function enviarLogo() {
   erro.value   = ''
   mensagem.value = ''
   try {
-    const resp = await empresaService.uploadLogo(props.empresa.id, selectedFile.value)
+    const resp = await new Promise((resolve, reject) => router.post('/empresa', props.empresa.id, selectedFile.value, { preserveScroll: true, onSuccess: () => resolve({ success: true }), onError: reject }))
     currentLogoPath.value = resp.data?.logo_path ?? null
     clearPreview()
     selectedFile.value    = null
@@ -108,7 +109,7 @@ async function removerLogo() {
   erro.value   = ''
   mensagem.value = ''
   try {
-    const resp = await empresaService.removerLogo(props.empresa.id)
+    const resp = await new Promise((resolve, reject) => router.delete('/empresa/' + (props.empresa.id), { preserveScroll: true, onSuccess: () => resolve({ success: true }), onError: reject }))
     currentLogoPath.value = null
     mensagem.value = resp.message || 'Logo removida com sucesso.'
     emit('updated')

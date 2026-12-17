@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { router } from '@inertiajs/vue3'
 import type { SharedReportRecord } from '../utils/sharedReportStorage'
 import { useToast } from '@/core/composables/useToast'
 import { useProcessamento } from '@/features/processamento/composables/useProcessamento'
@@ -489,7 +490,7 @@ function mapAgrupamentosToTransformers(subestacoes: SubestacaoAgrupamento[]): Tr
 
 async function carregarAgrupamentos() {
   try {
-    const resp = await transformerService.getAgrupamentos()
+    const resp = await new Promise((resolve, reject) => router.reload({ preserveState: true, preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
     if (resp?.success) {
       agrupamentosTransformers.value = mapAgrupamentosToTransformers(resp.data?.subestacoes ?? [])
     }
@@ -538,7 +539,7 @@ async function carregarRelatorio() {
   relatorioLoading.value = true
   relatorioError.value = null
   try {
-    const envelope = await relatorioService.getRelatorio(String(id))
+    const envelope = await new Promise((resolve, reject) => router.reload({ preserveState: true, preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
     if (envelope?.success) {
       relatorioData.value = envelope.data ?? null
     } else {
@@ -1233,13 +1234,13 @@ async function carregarModosFalha(sistema: SistemaModoFalha) {
   failureModeLoading.value = true
   try {
     if (sistema === 'tr-oleo') {
-      const resp = await analiseEspecialistaService.opcoes()
+      const resp = await new Promise((resolve, reject) => router.reload({ preserveState: true, preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
       if (resp?.success) failureModeCatalog.value[sistema] = resp.data.modos_falha ?? []
     } else if (sistema === 'tr-oltc') {
-      const resp = await analiseEspecialistaComutadorService.opcoes()
+      const resp = await new Promise((resolve, reject) => router.reload({ preserveState: true, preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
       if (resp?.success) failureModeCatalog.value[sistema] = resp.data.modos_falha ?? []
     } else {
-      const resp = await modoFalhaService.list({ sistema })
+      const resp = await new Promise((resolve, reject) => router.reload({ preserveState: true, preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
       if (resp?.success && Array.isArray(resp.data)) {
         failureModeCatalog.value[sistema] = resp.data.map((m) => ({ id: m.id, descricao: m.descricao }))
       }
@@ -3515,9 +3516,9 @@ async function saveRouteAnalysisModal() {
       condicao_secador_ar:       routeAnalysisForm.value.condicao_secador_ar,
     }
     if (routeIsEditMode.value && routeEditId.value !== null) {
-      await trRotaInspecaoService.atualizar(routeEditId.value, payload)
+      await new Promise((resolve, reject) => router.patch('/tr-rota-inspecao/' + (routeEditId.value), payload, { preserveScroll: true, onSuccess: () => resolve({ success: true }), onError: reject }))
     } else {
-      await trRotaInspecaoService.criar(payload)
+      await new Promise((resolve, reject) => router.post('/tr-rota-inspecao', payload, { preserveScroll: true, onSuccess: () => resolve({ success: true }), onError: reject }))
     }
     routeAnalysisModalOpen.value = false
     carregarRelatorio()
@@ -3543,7 +3544,7 @@ async function confirmarRouteExcluir() {
   isRouteDeletando.value = true
   erroRouteExcluir.value = ''
   try {
-    await trRotaInspecaoService.excluir(routeExcluirTarget.value.id)
+    await new Promise((resolve, reject) => router.delete('/tr-rota-inspecao/' + (routeExcluirTarget.value.id), { preserveScroll: true, onSuccess: () => resolve({ success: true }), onError: reject }))
     routeExcluirModalOpen.value = false
     carregarRelatorio()
   } catch (e: unknown) {
@@ -3555,7 +3556,7 @@ async function confirmarRouteExcluir() {
 
 async function fetchRouteFormulario() {
   try {
-    const res = await trRotaInspecaoService.listarFormulario()
+    const res = await new Promise((resolve, reject) => router.reload({ preserveState: true, preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
     if (res.success) routeFormularioFields.value = res.data.fields
   } catch {
     // silencioso
@@ -4247,10 +4248,10 @@ async function salvarComentarioTratamento() {
   comentarioTratamentoSaving.value = true
   comentarioTratamentoError.value = null
   try {
-    await relatorioService.atualizarComentarioTratamento(selectedId.value, {
+    await new Promise((resolve, reject) => router.patch('/relatorio/' + (selectedId.value), {
       sistema,
       comentario: comentarioTratamentoForm.value?.trim() || null,
-    })
+    }, { preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
     await carregarRelatorio()
   } catch (caughtApiError: unknown) {
     const err = normalizeApiError(caughtApiError)
@@ -4282,11 +4283,11 @@ async function saveColetasModal() {
   isSavingNovaColeta.value = true
   coletasModalError.value = ''
   try {
-    await coletaService.criarColeta({
+    await new Promise((resolve, reject) => router.post('/coleta', {
       transformador_id: transformadorId,
       tipo_ensaio_id: coletasModalTipoEnsaioId.value,
       data_coleta: coletasModalDataColeta.value,
-    })
+    }, { preserveScroll: true, onSuccess: () => resolve({ success: true }), onError: reject }))
     coletasModalOpen.value = false
     await carregarRelatorio()
   } catch (caughtApiError: unknown) {
@@ -4330,10 +4331,10 @@ async function saveColetasEdit() {
   isSavingColetasEdit.value = true
   coletasEditError.value = ''
   try {
-    await coletaService.atualizarColeta(coletasEditApiId.value, {
+    await new Promise((resolve, reject) => router.patch('/coleta/' + (coletasEditApiId.value), {
       tipo_ensaio_id: coletasEditTipoEnsaioId.value,
       data_coleta: coletasEditDataColeta.value,
-    })
+    }, { preserveScroll: true, onSuccess: () => resolve({ success: true }), onError: reject }))
     coletasEditModalOpen.value = false
     await carregarRelatorio()
   } catch (caughtApiError: unknown) {
@@ -4361,7 +4362,7 @@ async function confirmarColetasDelete() {
   isDeletingColeta.value = true
   erroDeleteColeta.value = ''
   try {
-    await coletaService.excluirColeta(row.coletaApiId)
+    await new Promise((resolve, reject) => router.delete('/coleta/' + (row.coletaApiId), { preserveScroll: true, onSuccess: () => resolve({ success: true }), onError: reject }))
     coletasDeleteModalOpen.value = false
     coletasDeleteTarget.value = null
     await carregarRelatorio()
@@ -4386,22 +4387,22 @@ async function exportAnalysisCsv(option: string) {
   analysisExportMenuOpen.value = false
   try {
     const isOltc = analysisRecentTab.value === 'oltc'
-    let response: Awaited<ReturnType<typeof cromatografiaService.exportarLote>>
+    let response: { data: BlobPart }
     let filename: string
     if (isOltc && option === 'Cromatografia') {
-      response = await cromatografiaComutadorService.exportarLote()
+      response = await Promise.resolve({ data: '' }); window.location.href = '/cromatografia-comutador/exportar'
       filename = 'cromatografia-comutador.csv'
     } else if (isOltc && option === 'Físico Químico') {
-      response = await fisicoQuimicoComutadorService.exportarLote()
+      response = await Promise.resolve({ data: '' }); window.location.href = '/fisico-quimico-comutador/exportar'
       filename = 'fisico-quimico-comutador.csv'
     } else if (option === 'Cromatografia') {
-      response = await cromatografiaService.exportarLote()
+      response = await Promise.resolve({ data: '' }); window.location.href = '/cromatografia/exportar'
       filename = 'cromatografia.csv'
     } else if (option === 'Físico Químico') {
-      response = await fisicoQuimicoService.exportarLote()
+      response = await Promise.resolve({ data: '' }); window.location.href = '/fisico-quimico/exportar'
       filename = 'fisico-quimico.csv'
     } else {
-      response = await ensaiosEspeciaisService.exportarLote()
+      response = await Promise.resolve({ data: '' }); window.location.href = '/ensaios-especiais/exportar'
       filename = 'ensaios-especiais.csv'
     }
     const url = URL.createObjectURL(new Blob([response.data], { type: 'text/csv;charset=utf-8;' }))
@@ -5200,14 +5201,14 @@ async function loadAnalysisFromApi() {
     let response: { data: { data: AnalysisEditItem[]; last_page: number; total: number } }
     if (analysisRecentTab.value === 'oltc') {
       response = oltcAnalysisTypeTab.value === 'oltc'
-        ? await cromatografiaComutadorService.getCromatografiaComutador(params)
-        : await fisicoQuimicoComutadorService.getFisicoQuimicoComutador(params)
+        ? await new Promise((resolve, reject) => router.reload({ preserveState: true, preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
+        : await new Promise((resolve, reject) => router.reload({ preserveState: true, preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
     } else if (analysisTypeTab.value === 'cromatografia') {
-      response = await cromatografiaService.getCromatografias(params)
+      response = await new Promise((resolve, reject) => router.reload({ preserveState: true, preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
     } else if (analysisTypeTab.value === 'fisicoquimico') {
-      response = await fisicoQuimicoService.getFisicoQuimicos(params)
+      response = await new Promise((resolve, reject) => router.reload({ preserveState: true, preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
     } else {
-      response = await ensaiosEspeciaisService.getEnsaiosEspeciais(params)
+      response = await new Promise((resolve, reject) => router.reload({ preserveState: true, preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
     }
     apiAnalysisRows.value = response.data.data
     apiAnalysisTotalPages.value = response.data.last_page
@@ -5313,19 +5314,19 @@ async function confirmarExcluirAnalise() {
       if (!rawId) return
       switch (row.__tipo) {
         case 'fisicoquimico':
-          await fisicoQuimicoService.excluirFisicoQuimico(rawId)
+          await new Promise((resolve, reject) => router.delete('/fisico-quimico/' + (rawId), { preserveScroll: true, onSuccess: () => resolve({ success: true }), onError: reject }))
           break
         case 'ensaiosespeciais':
-          await ensaiosEspeciaisService.excluirEnsaioEspecial(rawId)
+          await new Promise((resolve, reject) => router.delete('/ensaios-especiais/' + (rawId), { preserveScroll: true, onSuccess: () => resolve({ success: true }), onError: reject }))
           break
         case 'cromatografia-oltc':
-          await cromatografiaComutadorService.excluirCromatografiaComutador(rawId)
+          await new Promise((resolve, reject) => router.delete('/cromatografia-comutador/' + (rawId), { preserveScroll: true, onSuccess: () => resolve({ success: true }), onError: reject }))
           break
         case 'fisicoquimico-oltc':
-          await fisicoQuimicoComutadorService.excluirFisicoQuimicoComutador(rawId)
+          await new Promise((resolve, reject) => router.delete('/fisico-quimico-comutador/' + (rawId), { preserveScroll: true, onSuccess: () => resolve({ success: true }), onError: reject }))
           break
         default:
-          await cromatografiaService.excluirCromatografia(rawId)
+          await new Promise((resolve, reject) => router.delete('/cromatografia/' + (rawId), { preserveScroll: true, onSuccess: () => resolve({ success: true }), onError: reject }))
       }
       excluirAnaliseModalOpen.value = false
       excluirAnaliseRow.value = null
@@ -5336,16 +5337,16 @@ async function confirmarExcluirAnalise() {
     if (!rawId) return
     if (analysisRecentTab.value === 'oltc') {
       if (oltcAnalysisTypeTab.value === 'oltc') {
-        await cromatografiaComutadorService.excluirCromatografiaComutador(rawId)
+        await new Promise((resolve, reject) => router.delete('/cromatografia-comutador/' + (rawId), { preserveScroll: true, onSuccess: () => resolve({ success: true }), onError: reject }))
       } else {
-        await fisicoQuimicoComutadorService.excluirFisicoQuimicoComutador(rawId)
+        await new Promise((resolve, reject) => router.delete('/fisico-quimico-comutador/' + (rawId), { preserveScroll: true, onSuccess: () => resolve({ success: true }), onError: reject }))
       }
     } else if (analysisTypeTab.value === 'cromatografia') {
-      await cromatografiaService.excluirCromatografia(rawId)
+      await new Promise((resolve, reject) => router.delete('/cromatografia/' + (rawId), { preserveScroll: true, onSuccess: () => resolve({ success: true }), onError: reject }))
     } else if (analysisTypeTab.value === 'fisicoquimico') {
-      await fisicoQuimicoService.excluirFisicoQuimico(rawId)
+      await new Promise((resolve, reject) => router.delete('/fisico-quimico/' + (rawId), { preserveScroll: true, onSuccess: () => resolve({ success: true }), onError: reject }))
     } else {
-      await ensaiosEspeciaisService.excluirEnsaioEspecial(rawId)
+      await new Promise((resolve, reject) => router.delete('/ensaios-especiais/' + (rawId), { preserveScroll: true, onSuccess: () => resolve({ success: true }), onError: reject }))
     }
     excluirAnaliseModalOpen.value = false
     excluirAnaliseRow.value = null
@@ -5370,15 +5371,15 @@ async function confirmarExpurgo() {
   try {
     const isOltc = analysisRecentTab.value === 'oltc'
     if (isOltc && oltcAnalysisTypeTab.value === 'oltc') {
-      await cromatografiaComutadorService.solicitarExpurgo()
+      await new Promise((resolve, reject) => router.post('/cromatografia-comutador', {}, { preserveScroll: true, onSuccess: () => resolve({ success: true }), onError: reject }))
     } else if (isOltc) {
-      await fisicoQuimicoComutadorService.solicitarExpurgo()
+      await new Promise((resolve, reject) => router.post('/fisico-quimico-comutador', {}, { preserveScroll: true, onSuccess: () => resolve({ success: true }), onError: reject }))
     } else if (analysisTypeTab.value === 'cromatografia') {
-      await cromatografiaService.solicitarExpurgo()
+      await new Promise((resolve, reject) => router.post('/cromatografia', {}, { preserveScroll: true, onSuccess: () => resolve({ success: true }), onError: reject }))
     } else if (analysisTypeTab.value === 'fisicoquimico') {
-      await fisicoQuimicoService.solicitarExpurgo()
+      await new Promise((resolve, reject) => router.post('/fisico-quimico', {}, { preserveScroll: true, onSuccess: () => resolve({ success: true }), onError: reject }))
     } else {
-      await ensaiosEspeciaisService.solicitarExpurgo()
+      await new Promise((resolve, reject) => router.post('/ensaios-especiais', {}, { preserveScroll: true, onSuccess: () => resolve({ success: true }), onError: reject }))
     }
     expurgoModalOpen.value = false
     mostrarToast('Expurgo solicitado. O processamento ocorre em background.', 'sucesso')
@@ -6446,7 +6447,7 @@ async function fetchTrRotaInspecoes() {
   if (!selectedId.value) return
   isFetchingTrRotaInspecoes.value = true
   try {
-    const res = await trRotaInspecaoService.listar({ transformador_id: Number(selectedId.value) })
+    const res = await new Promise((resolve, reject) => router.reload({ preserveState: true, preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
     if (res.success) trRotaInspecoesData.value = res.data
   } catch { /* silencioso */ } finally {
     isFetchingTrRotaInspecoes.value = false

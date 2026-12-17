@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { router } from '@inertiajs/vue3'
 
 
 
@@ -57,7 +58,7 @@ async function carregarEmpresas() {
   if (empresas.value.length) return
   loadingEmpresas.value = true
   try {
-    const resp = await empresaService.listar()
+    const resp = await new Promise((resolve, reject) => router.reload({ preserveState: true, preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
     if (resp?.success && Array.isArray(resp.data)) {
       empresas.value = resp.data
     }
@@ -72,7 +73,7 @@ async function carregarGrupos() {
   if (grupos.value.length) return
   loadingGrupos.value = true
   try {
-    const resp = await grupoService.listar()
+    const resp = await new Promise((resolve, reject) => router.reload({ preserveState: true, preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
     if (resp?.success && Array.isArray(resp.data)) {
       grupos.value = resp.data
     }
@@ -149,10 +150,10 @@ async function salvar() {
   try {
     let resp
     if (modoEdicao.value && props.item) {
-      resp = await usuarioService.atualizar(props.item.id, { empresa_id: form.value.empresaId })
-      resp = await usuarioService.atualizarGrupos(props.item.id, form.value.grupoIds)
+      resp = await new Promise((resolve, reject) => router.patch('/usuario/' + (props.item.id), { empresa_id: form.value.empresaId }, { preserveScroll: true, onSuccess: () => resolve({ success: true }), onError: reject }))
+      resp = await new Promise((resolve, reject) => router.patch('/usuario/' + (props.item.id), form.value.grupoIds, { preserveScroll: true, onSuccess: () => resolve({ success: true }), onError: reject }))
     } else {
-      resp = await usuarioService.criar({ email: form.value.email.trim() })
+      resp = await new Promise((resolve, reject) => router.post('/usuario', { email: form.value.email.trim() }, { preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
     }
     resultadoSucesso.value  = !!resp?.success
     resultadoMensagem.value = resp?.message

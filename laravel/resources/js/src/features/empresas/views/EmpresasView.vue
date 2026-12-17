@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { router } from '@inertiajs/vue3'
 
 import DeleteConfirmModal from '@/core/components/DeleteConfirmModal.vue'
 import AcessoNegadoState from '@/core/components/AcessoNegadoState.vue'
@@ -243,7 +244,7 @@ async function fetchEmpresas() {
   isLoading.value = true
   erroAcesso.value = ''
   try {
-    const response = await empresaService.listar()
+    const response = await new Promise((resolve, reject) => router.reload({ preserveState: true, preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
     if (response.success && Array.isArray(response.data)) {
       empresasData.value = response.data
     }
@@ -387,7 +388,7 @@ async function confirmarExcluir() {
   isDeleting.value  = true
   erroExcluir.value = ''
   try {
-    await empresaService.excluir(excluirTarget.value.id)
+    await new Promise((resolve, reject) => router.delete('/empresa/' + (excluirTarget.value.id), { preserveScroll: true, onSuccess: () => resolve({ success: true }), onError: reject }))
     excluirModalOpen.value = false
     fetchEmpresas()
   } catch (caughtApiError: unknown) {

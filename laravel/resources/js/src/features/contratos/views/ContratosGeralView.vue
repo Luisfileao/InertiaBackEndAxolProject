@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { router } from '@inertiajs/vue3'
 
 
 import { formatarDataBr, parseDataBr } from '@/core/utils/data'
@@ -70,7 +71,7 @@ async function fetchTudo() {
   contratos.value = []
   erroAcesso.value = ''
   try {
-    const resEmpresas = await empresaService.listar()
+    const resEmpresas = await new Promise((resolve, reject) => router.reload({ preserveState: true, preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
     if (!resEmpresas.success || !Array.isArray(resEmpresas.data)) return
     empresas.value = resEmpresas.data
 
@@ -78,7 +79,7 @@ async function fetchTudo() {
     const resultados = await Promise.all(
       resEmpresas.data.map(async (emp: Empresa) => {
         try {
-          const res = await contratoService.listar(emp.id)
+          const res = await new Promise((resolve, reject) => router.reload({ preserveState: true, preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
           if (res.success && Array.isArray(res.data)) {
             return res.data.map((c: Contrato) => ({ ...c, empresa_nome: emp.nome }))
           }
@@ -161,7 +162,7 @@ async function confirmarExcluir() {
   isDeleting.value  = true
   erroExcluir.value = ''
   try {
-    await contratoService.excluir(excluirTarget.value.empresa_id, excluirTarget.value.id)
+    await new Promise((resolve, reject) => router.delete('/contrato/' + (excluirTarget.value.empresa_id, excluirTarget.value.id), { preserveScroll: true, onSuccess: () => resolve({ success: true }), onError: reject }))
     excluirModalOpen.value = false
     fetchTudo()
   } catch (caughtApiError: unknown) {

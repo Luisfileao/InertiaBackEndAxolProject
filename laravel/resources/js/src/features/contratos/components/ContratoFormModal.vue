@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { router } from '@inertiajs/vue3'
 
 interface Contrato {
   id: number
@@ -120,18 +121,18 @@ async function salvar() {
   try {
     let resp
     if (modoEdicao.value && props.item) {
-      resp = await contratoService.atualizar(props.empresaId, props.item.id, {
+      resp = await new Promise((resolve, reject) => router.patch('/contrato/' + (props.empresaId) + '/' + (props.item.id), {
         data_inicio:         dataInicio,
         data_fim:            dataFim,
         limite_equipamentos: parseInt(String(form.value.limite_equipamentos), 10),
-      })
+      }, { preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
     } else {
-      resp = await contratoService.criar({
+      resp = await new Promise((resolve, reject) => router.post('/contrato', {
         empresa_id:          props.empresaId,
         data_inicio:         dataInicio,
         data_fim:            dataFim,
         limite_equipamentos: parseInt(String(form.value.limite_equipamentos), 10),
-      })
+      }, { preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
     }
     resultadoSucesso.value  = !!resp?.success
     resultadoMensagem.value = resp?.message || (modoEdicao.value ? 'Contrato atualizado com sucesso.' : 'Contrato cadastrado com sucesso.')

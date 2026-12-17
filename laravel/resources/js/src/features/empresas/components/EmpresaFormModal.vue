@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { router } from '@inertiajs/vue3'
 
 interface Empresa {
   id: number
@@ -87,9 +88,9 @@ async function salvar() {
   try {
     let resp
     if (modoEdicao.value && props.item) {
-      resp = await empresaService.atualizar(props.item.id, buildPayload())
+      resp = await new Promise((resolve, reject) => router.patch('/empresa/' + (props.item.id), buildPayload(), { preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
     } else {
-      resp = await empresaService.criar(buildPayload())
+      resp = await new Promise((resolve, reject) => router.post('/empresa', buildPayload(), { preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
     }
     resultadoSucesso.value  = !!resp?.success
     resultadoMensagem.value = resp?.message

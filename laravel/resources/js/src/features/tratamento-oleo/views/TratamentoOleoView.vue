@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { router } from '@inertiajs/vue3'
 import type { TratamentoItem, TratamentoOleoFQ } from '../services/tratamentoService'
 import { formatarDataBr } from '@/core/utils/data'
 import { useProcessamento } from '@/features/processamento/composables/useProcessamento'
@@ -423,7 +424,7 @@ async function exportarTratamentos() {
   isExporting.value    = true
   exportMenuOpen.value = false
   try {
-    await tratamentoService.exportarLote()
+    await Promise.resolve({ data: '' }); window.location.href = '/tratamento/exportar'
   } catch (err) {
     console.error('Falha ao exportar tratamentos', err)
   } finally {

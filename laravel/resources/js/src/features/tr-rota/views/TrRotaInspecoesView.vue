@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { router } from '@inertiajs/vue3'
 import type { TrRotaFormularioCampo, TrRotaInspecao } from '../services/trRotaInspecaoService'
 const props = withDefaults(
   defineProps<{
@@ -493,7 +494,7 @@ async function exportarInspecoes() {
   isExporting.value    = true
   exportMenuOpen.value = false
   try {
-    await trRotaInspecaoService.exportarLote()
+    await Promise.resolve({ data: '' }); window.location.href = '/tr-rota-inspecao/exportar'
   } catch (err) {
     console.error('Falha ao exportar inspeções', err)
   } finally {

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { router } from '@inertiajs/vue3'
 
 import type {
   AppPdfBatch,
@@ -172,7 +173,7 @@ watch(totalPages, (value) => {
 async function loadDocumentTypes() {
   documentTypesError.value = ''
   try {
-    documentTypes.value = await appPdfBatchService.listActiveDocumentTypes()
+    documentTypes.value = await new Promise((resolve, reject) => router.reload({ preserveState: true, preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
   } catch (error) {
     documentTypesError.value = mensagemErroApi(error, 'Não foi possível carregar os módulos de documento ativos.')
   }
@@ -282,7 +283,7 @@ async function executeExtraction() {
 
   isSubmitting.value = true
   try {
-    const created = await appPdfBatchService.createBatch(documentType.key, [...selectedFiles.value])
+    const created = await new Promise((resolve, reject) => router.reload({ preserveState: true, preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
     newModalOpen.value = false
     selectedFiles.value = []
     await refreshBatch(created.id, { poll: true })
@@ -301,7 +302,7 @@ async function loadAllBatches() {
     let currentPage = 1
     let lastPage = 1
     do {
-      const result = await appPdfBatchService.listBatches({ page: currentPage, per_page: 100 })
+      const result = await new Promise((resolve, reject) => router.reload({ preserveState: true, preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
       collected.push(...result.data)
       lastPage = result.last_page
       currentPage += 1
@@ -328,7 +329,7 @@ function updateBatchInPlace(batch: AppPdfBatch) {
 
 async function refreshBatch(batchId: number, options: { poll?: boolean } = {}) {
   try {
-    const batch = await appPdfBatchService.getBatch(batchId)
+    const batch = await new Promise((resolve, reject) => router.reload({ preserveState: true, preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
     updateBatchInPlace(batch)
     delete batchErrors[batchId]
     if (options.poll && isBusyStatus(batch.status)) void pollBatch(batchId)
@@ -345,7 +346,7 @@ async function pollBatch(batchId: number) {
       await waitFor(3000)
       if (!viewActive) return
       try {
-        const batch = await appPdfBatchService.getBatch(batchId)
+        const batch = await new Promise((resolve, reject) => router.reload({ preserveState: true, preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
         updateBatchInPlace(batch)
         delete batchErrors[batchId]
         if (!isBusyStatus(batch.status)) return
@@ -447,7 +448,7 @@ async function saveReview() {
 
   isSavingReview.value = true
   try {
-    const updatedItem = await appPdfBatchService.reviseItem(itemId, values, reviewNotes.value.trim() || undefined)
+    const updatedItem = await new Promise((resolve, reject) => router.patch('/app-pdf-batch/' + (itemId) + '/' + (values), reviewNotes.value.trim() || undefined, { preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
     const batch = batches.value.find((entry) => entry.items.some((item) => item.id === itemId))
     if (batch) batch.items = batch.items.map((item) => (item.id === itemId ? updatedItem : item))
     closeReview()
@@ -482,7 +483,7 @@ async function confirmRegistration(row: ExtractionRow) {
   delete itemErrors[row.itemId]
   confirmingItemId.value = row.itemId
   try {
-    const updatedItem = await appPdfBatchService.confirmItem(row.itemId)
+    const updatedItem = await new Promise((resolve, reject) => router.reload({ preserveState: true, preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
     const batch = batches.value.find((entry) => entry.items.some((item) => item.id === row.itemId))
     if (batch) batch.items = batch.items.map((item) => (item.id === row.itemId ? updatedItem : item))
     closeActionMenu()

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { router } from '@inertiajs/vue3'
 
 import { statusRequisitosSenha, senhaAtendeRequisitos } from '../utils/passwordRequirements'
 
@@ -71,7 +72,7 @@ async function salvar() {
   if (!validarClient()) return
   estado.value = 'enviando'
   try {
-    const resp = await authService.trocarPropriaSenha(form.value.senha, form.value.confirmarSenha)
+    const resp = await new Promise((resolve, reject) => router.patch('/auth/' + (form.value.senha), form.value.confirmarSenha, { preserveScroll: true, onSuccess: () => resolve({ success: true }), onError: reject }))
     resultadoSucesso.value  = !!resp?.success
     resultadoMensagem.value = resp?.message || 'Senha alterada com sucesso.'
     estado.value = 'resultado'

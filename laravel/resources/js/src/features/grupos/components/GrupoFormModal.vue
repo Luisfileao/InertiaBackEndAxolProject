@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { router } from '@inertiajs/vue3'
 
 
 import type { Grupo, PermissaoModulo } from '../types/grupo'
@@ -69,7 +70,7 @@ async function carregarPermissoes() {
   if (permissoesCatalogo.value.length) return
   loadingPermissoes.value = true
   try {
-    const resp = await permissaoService.listar()
+    const resp = await new Promise((resolve, reject) => router.reload({ preserveState: true, preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
     if (resp?.success && Array.isArray(resp.data)) {
       permissoesCatalogo.value = resp.data
     }
@@ -138,10 +139,10 @@ async function salvar() {
   try {
     let resp
     if (modoEdicao.value && props.item) {
-      resp = await grupoService.atualizar(props.item.id, { nome: form.value.nome.trim() })
-      resp = await grupoService.sincronizarPermissoes(props.item.id, form.value.permissoes)
+      resp = await new Promise((resolve, reject) => router.patch('/grupo/' + (props.item.id), { nome: form.value.nome.trim() }, { preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
+      resp = await new Promise((resolve, reject) => router.reload({ preserveState: true, preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
     } else {
-      resp = await grupoService.criar({ nome: form.value.nome.trim(), permissoes: form.value.permissoes })
+      resp = await new Promise((resolve, reject) => router.post('/grupo', { nome: form.value.nome.trim(), permissoes: form.value.permissoes }, { preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
     }
     resultadoSucesso.value  = !!resp?.success
     resultadoMensagem.value = resp?.message

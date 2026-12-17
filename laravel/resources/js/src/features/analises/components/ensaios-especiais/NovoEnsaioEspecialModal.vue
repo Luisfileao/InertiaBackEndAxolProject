@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { router } from '@inertiajs/vue3'
 import type { AnalysisEditItem } from '@/features/analises/types/analysisEditItem'
 import { normalizeApiError } from '@/core/utils/erroApi'
 import { ref, computed, watch } from 'vue'
@@ -127,9 +128,9 @@ async function salvar() {
   try {
     let resp: { success: boolean; message?: string }
     if (modoEdicao.value) {
-      resp = await ensaiosEspeciaisService.atualizarEnsaioEspecial(props.item!.id, buildPayload())
+      resp = await new Promise((resolve, reject) => router.patch('/ensaios-especiais/' + (props.item!.id), buildPayload(), { preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
     } else {
-      resp = await ensaiosEspeciaisService.criarEnsaioEspecial(buildPayload())
+      resp = await new Promise((resolve, reject) => router.post('/ensaios-especiais', buildPayload(), { preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
     }
     resultadoSucesso.value = !!resp?.success
     resultadoMensagem.value = resp?.message || (modoEdicao.value ? 'Ensaio Especial atualizado com sucesso.' : 'Ensaio Especial cadastrado com sucesso.')

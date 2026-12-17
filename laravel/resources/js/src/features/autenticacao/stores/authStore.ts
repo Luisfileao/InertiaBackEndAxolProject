@@ -1,3 +1,4 @@
+import { router } from '@inertiajs/vue3'
 
 import type { LoginCredentials, UserData } from '../types'
 import { ref } from 'vue'
@@ -14,7 +15,7 @@ export const useAuthStore = defineStore('auth', () => {
     loading.value = true
     error.value = null
     try {
-      const response = await authService.login(credentials)
+      const response = await new Promise((resolve, reject) => router.reload({ preserveState: true, preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
       if (response.success && response.data.token) {
         if (!writeStorageText('auth_token', response.data.token)) {
           error.value = 'Não foi possível iniciar a sessão. Permita o armazenamento de dados deste site nas configurações do navegador e tente novamente.'
@@ -36,7 +37,7 @@ export const useAuthStore = defineStore('auth', () => {
   const logout = async () => {
     try {
       if (token.value) {
-        await authService.logout()
+        await new Promise((resolve, reject) => router.reload({ preserveState: true, preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
       }
     } catch (err) {
       console.error('Erro ao fazer logout', err)

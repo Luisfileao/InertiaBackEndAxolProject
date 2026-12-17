@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { router } from '@inertiajs/vue3'
 
 import { formatarDataBr, parseDataBr } from '@/core/utils/data'
 import { isErroAcessoNegado, mensagemAcessoNegado, normalizeApiError } from '@/core/utils/erroApi'
@@ -70,7 +71,7 @@ async function fetchContratos() {
   isLoading.value = true
   erroAcesso.value = ''
   try {
-    const res = await contratoService.listar(props.empresaId)
+    const res = await new Promise((resolve, reject) => router.reload({ preserveState: true, preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
     if (res.success && Array.isArray(res.data)) {
       contratos.value = res.data
     }
@@ -139,7 +140,7 @@ async function confirmarExcluir() {
   isDeleting.value  = true
   erroExcluir.value = ''
   try {
-    await contratoService.excluir(props.empresaId, excluirTarget.value.id)
+    await new Promise((resolve, reject) => router.delete('/contrato/' + (props.empresaId, excluirTarget.value.id), { preserveScroll: true, onSuccess: () => resolve({ success: true }), onError: reject }))
     excluirModalOpen.value = false
     fetchContratos()
   } catch (caughtApiError: unknown) {

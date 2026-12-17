@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { router } from '@inertiajs/vue3'
 import type { MapItem } from '@/core/utils/prototypeScope'
 import { findLocatedTransformer, getTransformerCity } from '@/core/utils/transformerLocation'
 import { parseStoredMapView, parseStoredStringList, readJsonResponse, parsePlaceResults, isPolygonGeometry, parseBoundingBox } from '@/core/utils/jsonValidation'
@@ -1519,7 +1520,7 @@ onMounted(async () => {
   if (currentQuery.value.overview === '1') restoreMapOverview()
 
   try {
-    const kpiResponse = await dashboardService.getKpis()
+    const kpiResponse = await new Promise((resolve, reject) => router.reload({ preserveState: true, preserveScroll: true, onSuccess: (page) => resolve({ success: true, data: page.props }), onError: reject }))
     if (kpiResponse.success && kpiResponse.data && kpiResponse.data.map_points) {
       transformerOptions.value = kpiResponse.data.map_points.map((trafo) => {
         const contingency = trafo.contingencias && trafo.contingencias.length > 0 ? trafo.contingencias[0] : null
