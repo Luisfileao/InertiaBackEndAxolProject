@@ -1,11 +1,15 @@
 <?php
 
+use App\Http\Controllers\Api\UserController;
 use App\Http\Middleware\EmpresaAtiva;
 use Illuminate\Support\Facades\Route;
+use Inertia\Inertia;
 
 foreach (require __DIR__.'/paginas.php' as $nome => [$uri, $componente]) {
     $publica = in_array($nome, ['login', 'forgot-password', 'reset-password'], true);
-    Route::get($uri, function () {})
+    Route::get($uri, function () use ($componente) {
+        return Inertia::render($componente);
+    })
         ->middleware($publica ? ['guest'] : ['auth', EmpresaAtiva::class])
         ->whereNumber(['id', 'empresaId'])->name($nome);
 }

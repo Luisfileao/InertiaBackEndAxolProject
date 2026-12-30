@@ -41,9 +41,6 @@
 
         <Link href="/esqueci-senha" class="forgot-password-link">Esqueci minha senha</Link>
 
-        <p v-if="DemoCredentials" class="demo-hint">
-          <component :is="DemoCredentials" />
-        </p>
       </form>
     </div>
   </div>
@@ -53,9 +50,6 @@
 import { computed, defineAsyncComponent } from 'vue'
 import { Link, useForm } from '@inertiajs/vue3'
 
-const DemoCredentials = import.meta.env.VITE_DEMO_MODE === 'true'
-  ? defineAsyncComponent(() => import('@/demo/DemoCredentials.vue'))
-  : null
 
 const form = useForm({
   email: '',
